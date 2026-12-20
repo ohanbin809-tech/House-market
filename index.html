@@ -356,17 +356,17 @@
       color: var(--accent-red);
     }
 
-    /* 가로 2개씩 배치되는 2열 그리드 */
+    /* 가로 2개 × 세로 3줄(6개) 그리드 */
     .house-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
     .house-card {
       background: var(--card-bg);
       border: 1.5px solid var(--chip-border);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 4px 12px rgba(44, 36, 30, 0.06);
       display: flex;
@@ -374,16 +374,15 @@
     }
 
     .house-img {
-      height: 112px;
+      height: 92px;
       background: #efe6d8;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-sub);
       cursor: pointer;
-      position: relative;
     }
 
     .house-img img {
@@ -394,10 +393,10 @@
     }
 
     .house-body {
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       flex: 1;
     }
 
@@ -409,19 +408,19 @@
     }
 
     .house-name {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.2;
       word-break: break-word;
     }
 
     .fav-btn {
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 999px;
       border: 1px solid var(--chip-border);
       background: #faf6f0;
       color: var(--text-main);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -434,7 +433,7 @@
     }
 
     .price-text {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--accent-blue);
     }
@@ -442,14 +441,14 @@
     .tags-row {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       flex-wrap: wrap;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
     }
 
     .tag-chip {
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 999px;
       background: #f5efe6;
       color: var(--text-main);
@@ -457,10 +456,10 @@
 
     .memo-box {
       background: #faf6f0;
-      border-radius: 8px;
-      padding: 5px 7px;
-      font-size: 0.74rem;
-      line-height: 1.3;
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 0.72rem;
+      line-height: 1.25;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -468,57 +467,57 @@
     .cta-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 5px;
+      gap: 4px;
       margin-top: 2px;
     }
 
     .mini-card-btn {
-      padding: 6px 6px;
-      border-radius: 8px;
+      padding: 5px 5px;
+      border-radius: 7px;
       border: none;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .review-box {
       background: #fcfaf6;
       border: 1px solid #ede3d5;
-      border-radius: 10px;
-      padding: 6px;
+      border-radius: 9px;
+      padding: 5px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .mini-input, .mini-select {
-      padding: 5px 6px;
-      border-radius: 7px;
+      padding: 4px 5px;
+      border-radius: 6px;
       border: 1px solid var(--chip-border);
       background: #ffffff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       width: 100%;
     }
 
     .review-list {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      max-height: 76px;
+      gap: 2px;
+      max-height: 60px;
       overflow-y: auto;
     }
 
     .review-item {
       background: #ffffff;
       border: 1px solid #ede3d5;
-      border-radius: 6px;
-      padding: 4px 6px;
-      font-size: 0.68rem;
-      line-height: 1.25;
+      border-radius: 5px;
+      padding: 3px 5px;
+      font-size: 0.66rem;
+      line-height: 1.2;
       display: flex;
       justify-content: space-between;
-      gap: 4px;
+      gap: 3px;
       word-break: break-word;
     }
 
@@ -931,7 +930,6 @@
       }
     }
 
-    // 4000~4999 => "4000", 5000~5999 => "5000", ...
     function getPriceBand(price) {
       const n = Number(price);
       if (Number.isNaN(n)) return "";
@@ -1370,12 +1368,12 @@
                   (r) => `
                   <div class="review-item">
                     <div><strong>${escapeHtml(r.author)}</strong> (${"★".repeat(Number(r.rating) || 5)}): ${escapeHtml(r.comment)}</div>
-                    <button type="button" class="fav-btn" style="padding:1px 5px; font-size:0.64rem;" onclick="deleteReview('${safeId}', '${escapeHtml(r.id)}')">삭제</button>
+                    <button type="button" class="fav-btn" style="padding:1px 5px; font-size:0.62rem;" onclick="deleteReview('${safeId}', '${escapeHtml(r.id)}')">삭제</button>
                   </div>
                 `
                 )
                 .join("")
-            : `<div style="font-size:0.68rem; color:var(--text-sub);">리뷰 없음</div>`;
+            : `<div style="font-size:0.66rem; color:var(--text-sub);">리뷰 없음</div>`;
 
           return `
             <article class="house-card">
@@ -1404,7 +1402,7 @@
                 </div>
 
                 <div class="review-box">
-                  <div style="display:grid; grid-template-columns:1fr auto; gap:4px;">
+                  <div style="display:grid; grid-template-columns:1fr auto; gap:3px;">
                     <input id="rev-nick-${safeId}" class="mini-input" type="text" placeholder="닉네임" />
                     <select id="rev-rating-${safeId}" class="mini-select" style="width:auto;">
                       <option value="5">5점</option>
@@ -1414,7 +1412,7 @@
                       <option value="1">1점</option>
                     </select>
                   </div>
-                  <div style="display:flex; gap:4px;">
+                  <div style="display:flex; gap:3px;">
                     <input id="rev-text-${safeId}" class="mini-input" type="text" placeholder="리뷰..." />
                     <button type="button" class="mini-card-btn btn-soft" style="flex-shrink:0;" onclick="addReview('${safeId}')">등록</button>
                   </div>
