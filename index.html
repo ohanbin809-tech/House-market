@@ -165,11 +165,23 @@
       border-color: var(--active-bg);
     }
 
-    .theme-label {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text-sub);
-      margin-bottom: 8px;
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .theme-select-box {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1.5px solid var(--chip-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .search-box {
@@ -180,10 +192,9 @@
       background: var(--card-bg);
       color: var(--text-main);
       font-size: 0.96rem;
-      margin: 6px 0 20px;
     }
 
-    .search-box:focus {
+    .theme-select-box:focus, .search-box:focus {
       outline: none;
       border-color: var(--text-main);
     }
@@ -594,6 +605,9 @@
     }
 
     @media (max-width: 640px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
       .form-grid {
         grid-template-columns: 1fr;
       }
@@ -682,10 +696,10 @@
       <button type="button" class="pill-btn" data-price="fav">♥ 찜한 집</button>
     </div>
 
-    <div class="theme-label">테마</div>
-    <div class="pill-row" id="themePillRow"></div>
-
-    <input id="searchInput" class="search-box" type="search" placeholder="하우스 이름 / 닉네임 검색" />
+    <div class="filter-bar">
+      <select id="themeSelectFilter" class="theme-select-box" aria-label="테마 선택"></select>
+      <input id="searchInput" class="search-box" type="search" placeholder="하우스 이름 / 닉네임 검색" />
+    </div>
 
     <section class="form-panel" id="uploadPanel" style="display: none;">
       <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -799,7 +813,7 @@
     const themeBadge = document.getElementById("themeBadge");
 
     const pricePillRow = document.getElementById("pricePillRow");
-    const themePillRow = document.getElementById("themePillRow");
+    const themeSelectFilter = document.getElementById("themeSelectFilter");
     const searchInput = document.getElementById("searchInput");
     const totalHeading = document.getElementById("totalHeading");
     const houseGrid = document.getElementById("houseGrid");
@@ -872,23 +886,18 @@
         (t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`
       ).join("");
 
-      const buttonsHtml =
-        `<button type="button" class="pill-btn ${selectedThemeFilter === "all" ? "active" : ""}" data-theme="all">테마 전체</button>` +
+      themeSelectFilter.innerHTML =
+        `<option value="all">테마 선택 ▾</option>` +
         THEMES.map(
           (t) =>
-            `<button type="button" class="pill-btn ${selectedThemeFilter === t ? "active" : ""}" data-theme="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+            `<option value="${escapeHtml(t)}" ${selectedThemeFilter === t ? "selected" : ""}>${escapeHtml(t)}</option>`
         ).join("");
-
-      themePillRow.innerHTML = buttonsHtml;
-
-      themePillRow.querySelectorAll(".pill-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedThemeFilter = btn.dataset.theme;
-          initThemes();
-          render();
-        });
-      });
     }
+
+    themeSelectFilter.addEventListener("change", () => {
+      selectedThemeFilter = themeSelectFilter.value;
+      render();
+    });
 
     function applyThemeStyle(themeName) {
       document.body.className = "";
