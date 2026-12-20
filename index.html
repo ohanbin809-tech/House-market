@@ -292,8 +292,8 @@
       width: 100%;
       border: 1.5px solid #cfe3f4;
       border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 0.94rem;
+      padding: 10px 12px;
+      font-size: 0.92rem;
       font-family: inherit;
       color: var(--text-main);
       background: #fcfefe;
@@ -306,7 +306,7 @@
     }
 
     textarea {
-      min-height: 74px;
+      min-height: 70px;
       resize: vertical;
     }
 
@@ -353,6 +353,11 @@
     .btn-primary {
       background: var(--sky-dark);
       color: #fff;
+    }
+
+    .btn-buy {
+      background: #1f7a5c;
+      color: #ffffff;
     }
 
     .btn-soft {
@@ -402,7 +407,7 @@
 
     .house-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 14px;
     }
 
@@ -418,7 +423,7 @@
 
     .house-img {
       width: 100%;
-      height: 155px;
+      height: 150px;
       background: linear-gradient(135deg, #e8f4fc, #fff2f7);
       display: flex;
       align-items: center;
@@ -469,7 +474,7 @@
     }
 
     .price-tag {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--sky-dark);
     }
@@ -506,6 +511,66 @@
       line-height: 1.45;
       white-space: pre-wrap;
       word-break: break-word;
+    }
+
+    .sub-box {
+      margin-top: 4px;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px solid #e3eff9;
+      background: #fbfdff;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sub-box-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mini-input, .mini-select {
+      padding: 7px 9px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .mini-btn {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .entry-item {
+      background: #ffffff;
+      border: 1px solid #e6f0f8;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .entry-del {
+      background: #ffe5ec;
+      color: #c92a5d;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      flex-shrink: 0;
     }
 
     .card-actions {
@@ -793,12 +858,20 @@
       return "4000";
     }
 
+    function normalizeHouse(item) {
+      return {
+        ...item,
+        purchases: Array.isArray(item.purchases) ? item.purchases : [],
+        reviews: Array.isArray(item.reviews) ? item.reviews : []
+      };
+    }
+
     function loadHouses() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return [];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
+        return Array.isArray(parsed) ? parsed.map(normalizeHouse) : [];
       } catch (e) {
         return [];
       }
@@ -924,7 +997,9 @@
         nickname,
         memo,
         image: currentImageData,
-        favorite: false
+        favorite: false,
+        purchases: [],
+        reviews: []
       };
 
       houses.unshift(newHouse);
@@ -956,6 +1031,98 @@
       render();
     }
 
+    function addPurchase(houseId) {
+      const nickEl = document.getElementById(`buy-nick-${houseId}`);
+      const noteEl = document.getElementById(`buy-note-${houseId}`);
+      const buyer = nickEl ? nickEl.value.trim() : "";
+      const note = noteEl ? noteEl.value.trim() : "";
+
+      if (!buyer) {
+        alert("구매/입양 신청할 닉네임을 입력해 주세요!");
+        return;
+      }
+
+      houses = houses.map((h) => {
+        if (h.id !== houseId) return h;
+        const list = Array.isArray(h.purchases) ? h.purchases : [];
+        return {
+          ...h,
+          purchases: [
+            {
+              id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 5),
+              buyer,
+              note
+            },
+            ...list
+          ]
+        };
+      });
+
+      saveHouses();
+      render();
+    }
+
+    function deletePurchase(houseId, purchaseId) {
+      if (!isAdmin) return;
+      houses = houses.map((h) => {
+        if (h.id !== houseId) return h;
+        return {
+          ...h,
+          purchases: (h.purchases || []).filter((p) => p.id !== purchaseId)
+        };
+      });
+      saveHouses();
+      render();
+    }
+
+    function addReview(houseId) {
+      const nickEl = document.getElementById(`rev-nick-${houseId}`);
+      const ratingEl = document.getElementById(`rev-rating-${houseId}`);
+      const textEl = document.getElementById(`rev-text-${houseId}`);
+
+      const author = nickEl ? nickEl.value.trim() : "";
+      const rating = ratingEl ? Number(ratingEl.value) : 5;
+      const comment = textEl ? textEl.value.trim() : "";
+
+      if (!author || !comment) {
+        alert("닉네임과 리뷰 내용을 모두 입력해 주세요!");
+        return;
+      }
+
+      houses = houses.map((h) => {
+        if (h.id !== houseId) return h;
+        const list = Array.isArray(h.reviews) ? h.reviews : [];
+        return {
+          ...h,
+          reviews: [
+            {
+              id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 5),
+              author,
+              rating,
+              comment
+            },
+            ...list
+          ]
+        };
+      });
+
+      saveHouses();
+      render();
+    }
+
+    function deleteReview(houseId, reviewId) {
+      if (!isAdmin) return;
+      houses = houses.map((h) => {
+        if (h.id !== houseId) return h;
+        return {
+          ...h,
+          reviews: (h.reviews || []).filter((r) => r.id !== reviewId)
+        };
+      });
+      saveHouses();
+      render();
+    }
+
     function escapeHtml(text) {
       return String(text || "")
         .replace(/&/g, "&amp;")
@@ -966,11 +1133,55 @@
     }
 
     function renderCard(house) {
+      const safeId = escapeHtml(house.id);
+      const purchases = Array.isArray(house.purchases) ? house.purchases : [];
+      const reviews = Array.isArray(house.reviews) ? house.reviews : [];
+
       const imgContent = house.image
         ? `<img src="${escapeHtml(house.image)}" alt="${escapeHtml(house.name)}" />`
         : `<span>🏠 입양하세요 집 판매소</span>`;
 
       const themeLabel = house.theme ? escapeHtml(house.theme) : "모던";
+
+      const purchaseItemsHtml = purchases.length
+        ? purchases
+            .map(
+              (p) => `
+              <div class="entry-item">
+                <div>
+                  <strong>${escapeHtml(p.buyer)}</strong> 신청${
+                    p.note ? `: ${escapeHtml(p.note)}` : ""
+                  }
+                </div>
+                ${
+                  isAdmin
+                    ? `<button type="button" class="entry-del" onclick="deletePurchase('${safeId}', '${escapeHtml(p.id)}')">삭제</button>`
+                    : ""
+                }
+              </div>
+            `
+            )
+            .join("")
+        : `<div class="nick-tag">아직 구매 신청이 없어요.</div>`;
+
+      const reviewItemsHtml = reviews.length
+        ? reviews
+            .map(
+              (r) => `
+              <div class="entry-item">
+                <div>
+                  <strong>${escapeHtml(r.author)}</strong> (${"★".repeat(Number(r.rating) || 5)}): ${escapeHtml(r.comment)}
+                </div>
+                ${
+                  isAdmin
+                    ? `<button type="button" class="entry-del" onclick="deleteReview('${safeId}', '${escapeHtml(r.id)}')">삭제</button>`
+                    : ""
+                }
+              </div>
+            `
+            )
+            .join("")
+        : `<div class="nick-tag">첫 리뷰를 남겨 보세요!</div>`;
 
       const adminActions = isAdmin
         ? `
@@ -979,9 +1190,9 @@
               type="button"
               class="btn-danger"
               style="padding: 7px 11px; font-size: 0.82rem;"
-              onclick="deleteHouse('${escapeHtml(house.id)}')"
+              onclick="deleteHouse('${safeId}')"
             >
-              삭제
+              매물 삭제
             </button>
           </div>
         `
@@ -996,7 +1207,7 @@
               <button
                 type="button"
                 class="fav-btn ${house.favorite ? "active" : ""}"
-                onclick="toggleFavorite('${escapeHtml(house.id)}')"
+                onclick="toggleFavorite('${safeId}')"
               >
                 ${house.favorite ? "★ 즐겨찾기" : "☆ 찜"}
               </button>
@@ -1011,6 +1222,38 @@
                 ? `<div class="memo-text">${escapeHtml(house.memo)}</div>`
                 : ""
             }
+
+            <div class="sub-box">
+              <div class="sub-box-title">
+                <span>🛒 구매 / 입양 신청</span>
+                <span class="pill">${purchases.length}건</span>
+              </div>
+              <input id="buy-nick-${safeId}" class="mini-input" type="text" placeholder="신청자 닉네임" />
+              <input id="buy-note-${safeId}" class="mini-input" type="text" placeholder="거래 희망 메모 (선택)" />
+              <button type="button" class="btn-buy mini-btn" onclick="addPurchase('${safeId}')">구매 신청하기</button>
+              <div class="entry-list">${purchaseItemsHtml}</div>
+            </div>
+
+            <div class="sub-box">
+              <div class="sub-box-title">
+                <span>💬 리뷰</span>
+                <span class="pill">${reviews.length}개</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr auto; gap: 6px;">
+                <input id="rev-nick-${safeId}" class="mini-input" type="text" placeholder="작성자 닉네임" />
+                <select id="rev-rating-${safeId}" class="mini-select" style="width: auto;">
+                  <option value="5">★★★★★</option>
+                  <option value="4">★★★★☆</option>
+                  <option value="3">★★★☆☆</option>
+                  <option value="2">★★☆☆☆</option>
+                  <option value="1">★☆☆☆☆</option>
+                </select>
+              </div>
+              <input id="rev-text-${safeId}" class="mini-input" type="text" placeholder="집 후기를 적어 주세요" />
+              <button type="button" class="btn-soft mini-btn" onclick="addReview('${safeId}')">리뷰 등록</button>
+              <div class="entry-list">${reviewItemsHtml}</div>
+            </div>
+
             ${adminActions}
           </div>
         </article>
