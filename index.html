@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>입양하세요 집 판ㅁH소</title>
+  <title>입양하세요 집 판매소</title>
   <style>
     :root {
       --sky-main: #e8f4fc;
@@ -544,7 +544,12 @@
       <button type="button" class="close-btn" id="closeDrawerBtn">닫기</button>
     </div>
 
-    <button type="button" class="drawer-item-btn primary" id="openUploadBtn">
+    <button
+      type="button"
+      class="drawer-item-btn primary"
+      id="openUploadBtn"
+      style="display: none;"
+    >
       🏠 집 매물 올리기
     </button>
 
@@ -582,7 +587,7 @@
 
     <section class="panel" id="uploadPanel" style="display: none;">
       <h2>
-        <span>🏠 집 매물 올리기</span>
+        <span>🏠 집 매물 올리기 (관리자 전용)</span>
         <button type="button" class="close-btn" id="closeUploadBtn">접기</button>
       </h2>
       <form id="houseForm">
@@ -592,8 +597,8 @@
             <input id="houseName" type="text" placeholder="예: 핑크 하트 저택" required />
           </div>
           <div class="field">
-            <label for="housePrice">가격 (숫자 입력) *</label>
-            <input id="housePrice" type="number" min="0" step="any" placeholder="예: 7500 또는 8000000" required />
+            <label for="housePrice">가격 (숫자 입력 — 예: 8000, 7500, 6200, 5400, 4800) *</label>
+            <input id="housePrice" type="number" min="0" step="any" placeholder="예: 7500" required />
           </div>
           <div class="field">
             <label for="houseTheme">테마 선택 *</label>
@@ -603,7 +608,6 @@
             <label for="priceTierOverride">가격대 구역 선택</label>
             <select id="priceTierOverride">
               <option value="auto">가격에 맞춰 자동 배치</option>
-              <option value="8000cheon">8000천원대</option>
               <option value="8000">8000원대</option>
               <option value="7000">7000원대</option>
               <option value="6000">6000원대</option>
@@ -687,7 +691,6 @@
     ];
 
     const PRICE_TIERS = [
-      { key: "8000cheon", label: "8000천원대" },
       { key: "8000", label: "8000원대" },
       { key: "7000", label: "7000원대" },
       { key: "6000", label: "6000원대" },
@@ -764,6 +767,10 @@
     drawerBackdrop.addEventListener("click", () => setDrawer(false));
 
     openUploadBtn.addEventListener("click", () => {
+      if (!isAdmin) {
+        alert("관리자 권한을 켠 상태에서만 매물을 올릴 수 있어요!");
+        return;
+      }
       uploadPanel.style.display = "block";
       setDrawer(false);
       uploadPanel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -775,11 +782,10 @@
     });
 
     function detectTier(price, override) {
-      if (override && override !== "auto") {
+      if (override && override !== "auto" && PRICE_TIERS.some((t) => t.key === override)) {
         return override;
       }
       const num = Number(price);
-      if (num >= 8000000) return "8000cheon";
       if (num >= 8000) return "8000";
       if (num >= 7000) return "7000";
       if (num >= 6000) return "6000";
@@ -811,12 +817,15 @@
         adminStatusBadge.textContent = "관리자 모드 ON";
         adminStatusBadge.classList.add("active");
         toggleAdminBtn.textContent = "🔓 관리자 권한 끄기";
+        openUploadBtn.style.display = "block";
         clearAllBtn.style.display = "block";
       } else {
         adminStatusBadge.textContent = "일반 모드";
         adminStatusBadge.classList.remove("active");
         toggleAdminBtn.textContent = "🔐 관리자 권한 켜기";
+        openUploadBtn.style.display = "none";
         clearAllBtn.style.display = "none";
+        uploadPanel.style.display = "none";
       }
       render();
     }
@@ -889,6 +898,11 @@
 
     houseForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!isAdmin) {
+        alert("관리자 권한을 켠 상태에서만 매물을 올릴 수 있어요!");
+        return;
+      }
+
       const name = houseNameInput.value.trim();
       const price = Number(housePriceInput.value);
       const theme = houseThemeSelect.value;
@@ -1027,7 +1041,7 @@
 
       tiersContainer.innerHTML = PRICE_TIERS.map((tier) => {
         const tierHouses = filtered.filter(
-          (h) => (h.tier || detectTier(h.price, "auto")) === tier.key
+          (h) => detectTier(h.price, h.tier || "auto") === tier.key
         );
 
         const bodyHtml =
