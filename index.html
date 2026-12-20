@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>입양하세요 집 판ㅁH소</title>
+  <title>입양하세요 집 판매소</title>
   <style>
     :root {
       --bg-base: #fff9fb;
@@ -464,12 +464,6 @@
       font-size: 0.74rem;
       font-weight: 900;
       color: var(--text-main);
-    }
-
-    .status-dot-text {
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: #5ca890;
     }
 
     .nick-sub {
@@ -1351,7 +1345,6 @@
                 <h3 class="house-name">${escapeHtml(h.name)}</h3>
                 <div class="price-meta-row">
                   <span class="price-text">${Number(h.price).toLocaleString()}원</span>
-                  <span class="status-dot-text">● 보유</span>
                   <span class="nick-sub">· ${escapeHtml(h.nickname)}</span>
                 </div>
                 ${h.memo ? `<div class="memo-box">${escapeHtml(h.memo)}</div>` : ""}
