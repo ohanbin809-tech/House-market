@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>입양하세요 집 판ㅁH소</title>
+  <title>입양하세요 집 판매소</title>
   <style>
     :root {
-      --bg-base: #e6f3fc;
+      --bg-base: #fff9fb;
       --card-bg: #ffffff;
-      --chip-bg: #efe6d8;
-      --chip-border: #dfd2be;
-      --active-bg: #2c241e;
+      --chip-bg: #ffeef4;
+      --chip-border: #f8cfe0;
+      --active-bg: #5b4b54;
       --active-text: #ffffff;
-      --text-main: #2c241e;
-      --text-sub: #74675c;
-      --accent-blue: #3e8ed6;
-      --accent-green: #1f7a5c;
-      --accent-red: #c92a5d;
-      --shadow: 0 8px 24px rgba(44, 36, 30, 0.08);
+      --text-main: #4a3f46;
+      --text-sub: #8b7b85;
+      --accent-blue: #9ecdf5;
+      --accent-green: #69b59d;
+      --accent-red: #e06a8b;
+      --shadow: 0 8px 24px rgba(139, 123, 133, 0.12);
     }
 
     * {
@@ -28,42 +28,42 @@
 
     body {
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: linear-gradient(180deg, #dceffC 0%, #eef7fd 55%, #ffffff 100%);
+      background: linear-gradient(180deg, #fff6f9 0%, #f6fbff 55%, #fffdf7 100%);
       color: var(--text-main);
       min-height: 100vh;
       padding: 16px 10px 44px;
       transition: background 0.25s ease;
     }
 
-    body.theme-크리스마스 { background: linear-gradient(180deg, #d7eefb 0%, #edf7fd 55%, #ffffff 100%); }
-    body.theme-모던 { background: linear-gradient(180deg, #d8ecfa 0%, #eef7fd 100%); }
-    body.theme-바닷속 { background: linear-gradient(180deg, #cdebfa 0%, #eef7fd 100%); }
-    body.theme-아파트 { background: linear-gradient(180deg, #d9ecfb 0%, #eef7fd 100%); }
-    body.theme-할로윈 { background: linear-gradient(180deg, #dceffc 0%, #eef7fd 100%); }
-    body.theme-다크 { background: linear-gradient(180deg, #d5eaf9 0%, #eef7fd 100%); }
-    body.theme-그라인딩 { background: linear-gradient(180deg, #d8effb 0%, #eef7fd 100%); }
-    body.theme-만화 { background: linear-gradient(180deg, #def0fc 0%, #eef7fd 100%); }
-    body.theme-핑크 { background: linear-gradient(180deg, #ddeefc 0%, #eef7fd 100%); }
-    body.theme-큐트코어 { background: linear-gradient(180deg, #dff1fd 0%, #eef7fd 100%); }
-    body.theme-섬 { background: linear-gradient(180deg, #d6eefb 0%, #eef7fd 100%); }
-    body.theme-성 { background: linear-gradient(180deg, #daedfc 0%, #eef7fd 100%); }
-    body.theme-트윈코어 { background: linear-gradient(180deg, #d9ecfc 0%, #eef7fd 100%); }
-    body.theme-고딕풍 { background: linear-gradient(180deg, #d7ebfa 0%, #eef7fd 100%); }
-    body.theme-핑크-큐트코어 { background: linear-gradient(180deg, #def0fc 0%, #eef7fd 100%); }
-    body.theme-동물 { background: linear-gradient(180deg, #dcf0fc 0%, #eef7fd 100%); }
-    body.theme-겨울 { background: linear-gradient(180deg, #d4ecfc 0%, #eef7fd 100%); }
-    body.theme-오두막 { background: linear-gradient(180deg, #d9eefb 0%, #eef7fd 100%); }
-    body.theme-가을 { background: linear-gradient(180deg, #dceffc 0%, #eef7fd 100%); }
-    body.theme-자연 { background: linear-gradient(180deg, #d7effb 0%, #eef7fd 100%); }
-    body.theme-숲 { background: linear-gradient(180deg, #d5eefa 0%, #eef7fd 100%); }
-    body.theme-도시-거리 { background: linear-gradient(180deg, #d8ecfc 0%, #eef7fd 100%); }
-    body.theme-프래피 { background: linear-gradient(180deg, #d3ebfc 0%, #eef7fd 100%); }
-    body.theme-캔디랜드 { background: linear-gradient(180deg, #def0fc 0%, #eef7fd 100%); }
-    body.theme-사이버 { background: linear-gradient(180deg, #d8ebfc 0%, #eef7fd 100%); }
-    body.theme-구조물 { background: linear-gradient(180deg, #d7ecfa 0%, #eef7fd 100%); }
-    body.theme-일본 { background: linear-gradient(180deg, #dceffc 0%, #eef7fd 100%); }
-    body.theme-해변 { background: linear-gradient(180deg, #d2ecfb 0%, #eef7fd 100%); }
-    body.theme-빅토리안 { background: linear-gradient(180deg, #daedfc 0%, #eef7fd 100%); }
+    body.theme-크리스마스 { background: linear-gradient(180deg, #f3fbf7 0%, #fff7fa 55%, #fffdf7 100%); }
+    body.theme-모던 { background: linear-gradient(180deg, #f5f9ff 0%, #fff8fb 100%); }
+    body.theme-바닷속 { background: linear-gradient(180deg, #edf7ff 0%, #fff9fc 100%); }
+    body.theme-아파트 { background: linear-gradient(180deg, #f4f8ff 0%, #fff9fb 100%); }
+    body.theme-할로윈 { background: linear-gradient(180deg, #fff7ed 0%, #fff8fb 100%); }
+    body.theme-다크 { background: linear-gradient(180deg, #f6f5fa 0%, #fff8fb 100%); }
+    body.theme-그라인딩 { background: linear-gradient(180deg, #f2fcf8 0%, #fff8fb 100%); }
+    body.theme-만화 { background: linear-gradient(180deg, #fffbe8 0%, #fff8fb 100%); }
+    body.theme-핑크 { background: linear-gradient(180deg, #fff0f6 0%, #f7fbff 100%); }
+    body.theme-큐트코어 { background: linear-gradient(180deg, #fff2f8 0%, #f5fbff 100%); }
+    body.theme-섬 { background: linear-gradient(180deg, #f2fbf5 0%, #fff9fc 100%); }
+    body.theme-성 { background: linear-gradient(180deg, #faf2ff 0%, #fff8fb 100%); }
+    body.theme-트윈코어 { background: linear-gradient(180deg, #f5f3ff 0%, #fff8fb 100%); }
+    body.theme-고딕풍 { background: linear-gradient(180deg, #f6f3fa 0%, #fff8fb 100%); }
+    body.theme-핑크-큐트코어 { background: linear-gradient(180deg, #ffeef6 0%, #f6fcff 100%); }
+    body.theme-동물 { background: linear-gradient(180deg, #fff9ee 0%, #fff7fa 100%); }
+    body.theme-겨울 { background: linear-gradient(180deg, #f0f9ff 0%, #fff8fb 100%); }
+    body.theme-오두막 { background: linear-gradient(180deg, #fff8ef 0%, #fff8fb 100%); }
+    body.theme-가을 { background: linear-gradient(180deg, #fff6ea 0%, #fff8fb 100%); }
+    body.theme-자연 { background: linear-gradient(180deg, #f3fbf5 0%, #fff8fb 100%); }
+    body.theme-숲 { background: linear-gradient(180deg, #f2faf2 0%, #fff8fb 100%); }
+    body.theme-도시-거리 { background: linear-gradient(180deg, #f2f7ff 0%, #fff8fb 100%); }
+    body.theme-프래피 { background: linear-gradient(180deg, #eff7ff 0%, #fff9fc 100%); }
+    body.theme-캔디랜드 { background: linear-gradient(180deg, #fff1f8 0%, #f4fbff 100%); }
+    body.theme-사이버 { background: linear-gradient(180deg, #f4f2ff 0%, #fff8fb 100%); }
+    body.theme-구조물 { background: linear-gradient(180deg, #f3f8fc 0%, #fff8fb 100%); }
+    body.theme-일본 { background: linear-gradient(180deg, #fff2f6 0%, #fffcf7 100%); }
+    body.theme-해변 { background: linear-gradient(180deg, #effaff 0%, #fff8fb 100%); }
+    body.theme-빅토리안 { background: linear-gradient(180deg, #fbf3fc 0%, #fff8fb 100%); }
 
     .container {
       max-width: 980px;
@@ -120,11 +120,13 @@
       font-weight: 700;
       background: var(--chip-bg);
       color: var(--text-main);
+      border: 1px solid var(--chip-border);
     }
 
     .badge.admin-active {
-      background: #2c241e;
+      background: var(--active-bg);
       color: #ffffff;
+      border-color: var(--active-bg);
     }
 
     .summary-heading {
@@ -196,13 +198,13 @@
 
     .theme-select-box:focus, .search-box:focus {
       outline: none;
-      border-color: var(--text-main);
+      border-color: #f2a7c6;
     }
 
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 19, 15, 0.38);
+      background: rgba(91, 75, 84, 0.32);
       display: none;
       z-index: 40;
     }
@@ -218,7 +220,7 @@
       width: 280px;
       max-width: 85vw;
       height: 100%;
-      background: var(--card-bg);
+      background: #fff9fb;
       border-right: 1.5px solid var(--chip-border);
       padding: 20px 16px;
       z-index: 50;
@@ -238,7 +240,7 @@
       align-items: center;
       justify-content: space-between;
       padding-bottom: 10px;
-      border-bottom: 1.5px solid #efe7da;
+      border-bottom: 1.5px solid var(--chip-border);
     }
 
     .drawer-btn {
@@ -247,7 +249,7 @@
       padding: 11px 13px;
       border-radius: 14px;
       border: 1.5px solid var(--chip-border);
-      background: #faf6f0;
+      background: #ffffff;
       color: var(--text-main);
       font-size: 0.9rem;
       font-weight: 700;
@@ -261,7 +263,7 @@
     }
 
     .admin-box {
-      background: #faf6f0;
+      background: #ffffff;
       border: 1.5px solid var(--chip-border);
       border-radius: 14px;
       padding: 12px;
@@ -356,7 +358,7 @@
     }
 
     .btn-red {
-      background: #ffe3ea;
+      background: #ffe6ee;
       color: var(--accent-red);
     }
 
@@ -369,11 +371,11 @@
 
     .house-card {
       background: var(--card-bg);
-      border: 1.5px solid #2c241e;
+      border: 1.5px solid #f4c6d9;
       border-radius: 14px;
       min-height: 130px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(44, 36, 30, 0.05);
+      box-shadow: 0 3px 10px rgba(139, 123, 133, 0.08);
       display: flex;
       flex-direction: column;
     }
@@ -382,7 +384,7 @@
       position: relative;
       aspect-ratio: 4 / 3;
       max-height: 92px;
-      background: #efe6d8;
+      background: #eef7ff;
       cursor: pointer;
       overflow: hidden;
     }
@@ -413,7 +415,7 @@
       height: 24px;
       border-radius: 999px;
       border: none;
-      background: rgba(34, 28, 24, 0.55);
+      background: rgba(91, 75, 84, 0.55);
       color: #ffffff;
       font-size: 0.78rem;
       font-weight: 700;
@@ -424,7 +426,7 @@
     }
 
     .card-fav-float.active {
-      background: #ff4d79;
+      background: #ff7aa8;
       color: #ffffff;
     }
 
@@ -439,7 +441,7 @@
     .theme-kicker {
       font-size: 0.62rem;
       font-weight: 700;
-      color: #8a7c70;
+      color: #9e8795;
       line-height: 1.1;
     }
 
@@ -467,7 +469,7 @@
     .status-dot-text {
       font-size: 0.6rem;
       font-weight: 700;
-      color: #16a34a;
+      color: #5ca890;
     }
 
     .nick-sub {
@@ -476,7 +478,7 @@
     }
 
     .memo-box {
-      background: #faf6f0;
+      background: #fff6fa;
       border-radius: 5px;
       padding: 3px 5px;
       font-size: 0.62rem;
@@ -503,8 +505,8 @@
     }
 
     .review-box {
-      background: #fcfaf6;
-      border: 1px solid #ede3d5;
+      background: #fffafd;
+      border: 1px solid #f7d6e4;
       border-radius: 7px;
       padding: 4px;
       display: flex;
@@ -530,7 +532,7 @@
 
     .review-item {
       background: #ffffff;
-      border: 1px solid #ede3d5;
+      border: 1px solid #f7d6e4;
       border-radius: 5px;
       padding: 2.5px 4px;
       font-size: 0.58rem;
@@ -564,7 +566,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 19, 15, 0.55);
+      background: rgba(91, 75, 84, 0.42);
       display: none;
       align-items: center;
       justify-content: center;
@@ -586,13 +588,13 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 18px 40px rgba(24, 19, 15, 0.25);
+      box-shadow: 0 18px 40px rgba(91, 75, 84, 0.2);
     }
 
     .modal-head {
       padding: 14px 18px;
-      background: #faf6f0;
-      border-bottom: 1.5px solid #ede3d5;
+      background: #fff6fa;
+      border-bottom: 1.5px solid var(--chip-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -612,13 +614,13 @@
       max-height: 68vh;
       object-fit: contain;
       border-radius: 14px;
-      background: #faf6f0;
+      background: #fff6fa;
       display: block;
     }
 
     .inquiry-notice-box {
-      background: #faf6f0;
-      border: 1.5px solid #e6dccb;
+      background: #fff6fa;
+      border: 1.5px solid var(--chip-border);
       border-radius: 14px;
       padding: 14px;
       font-size: 0.94rem;
@@ -631,7 +633,7 @@
       padding: 4px 8px;
       border-radius: 999px;
       border: 1px solid var(--chip-border);
-      background: #faf6f0;
+      background: #fff6fa;
       color: var(--text-main);
       font-size: 0.72rem;
       font-weight: 700;
