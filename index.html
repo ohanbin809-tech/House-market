@@ -122,6 +122,11 @@
       color: var(--text-main);
     }
 
+    .badge.admin-active {
+      background: #2c241e;
+      color: #ffffff;
+    }
+
     .summary-heading {
       font-size: 1.5rem;
       font-weight: 900;
@@ -255,12 +260,27 @@
       border-color: var(--active-bg);
     }
 
+    .admin-box {
+      background: #faf6f0;
+      border: 1.5px solid var(--chip-border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-box label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
     input, select, textarea {
       font-family: inherit;
       color: var(--text-main);
     }
 
-    .form-panel input, .form-panel select, .form-panel textarea {
+    .admin-box input, .form-panel input, .form-panel select, .form-panel textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
@@ -314,6 +334,10 @@
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-dark {
@@ -571,12 +595,11 @@
     }
 
     .modal-body {
-      padding: 16px 18px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       overflow-y: auto;
-      flex: 1;
     }
 
     .photo-modal-img {
@@ -588,48 +611,15 @@
       display: block;
     }
 
-    .chat-box {
-      min-height: 150px;
-      max-height: 290px;
-      overflow-y: auto;
-      padding: 10px;
-      border-radius: 14px;
+    .inquiry-notice-box {
       background: #faf6f0;
-      border: 1px solid #ede3d5;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .chat-msg {
-      background: #ffffff;
-      border: 1px solid #e6dccb;
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 0.86rem;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .chat-meta {
-      font-size: 0.75rem;
-      color: var(--text-sub);
+      border: 1.5px solid #e6dccb;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      word-break: break-all;
       font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .chat-form {
-      padding: 12px 18px 16px;
-      border-top: 1.5px solid #ede3d5;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .modal-box .mini-input, .modal-box .mini-select {
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 0.86rem;
     }
 
     .fav-btn {
@@ -674,6 +664,14 @@
       🛒 구매 / 문의
     </button>
 
+    <div class="admin-box">
+      <label for="adminPinInput">내 브라우저 관리자 권한</label>
+      <input id="adminPinInput" type="password" placeholder="관리자 PIN 입력" />
+      <button type="button" class="drawer-btn" id="toggleAdminBtn">
+        🔐 관리자 모드 켜기
+      </button>
+    </div>
+
     <button type="button" class="drawer-btn" id="clearAllBtn" style="color: var(--accent-red);">
       🗑️ 전체 매물 비우기
     </button>
@@ -692,23 +690,27 @@
   <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>🛒 구매 / 문의</strong>
+        <strong id="inquiryModalTitle">🛒 구매 / 문의</strong>
         <button type="button" class="fav-btn" id="closeInquiryBtn">닫기</button>
       </div>
       <div class="modal-body">
-        <div class="field">
-          <label for="inquiryHouseSelect">매물 선택</label>
-          <select id="inquiryHouseSelect" class="mini-select"></select>
+        <div class="inquiry-notice-box">
+          https://open.kakao.com/o/ss6vyRvi 여기로 와주세요.
         </div>
-        <div class="chat-box" id="inquiryChatBox"></div>
+        <div class="btn-row" style="margin-top: 2px;">
+          <a
+            href="https://open.kakao.com/o/ss6vyRvi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-btn btn-green"
+          >
+            오픈채팅 열기
+          </a>
+          <button type="button" class="action-btn btn-soft" id="copyKakaoLinkBtn">
+            링크 복사
+          </button>
+        </div>
       </div>
-      <form class="chat-form" id="inquiryForm">
-        <input id="inquiryNickInput" class="mini-input" type="text" placeholder="내 닉네임 (예: 구매자)" />
-        <div style="display: flex; gap: 8px;">
-          <input id="inquiryTextInput" class="mini-input" type="text" placeholder="구매 / 문의 메시지 입력..." required />
-          <button type="submit" class="action-btn btn-green">보내기</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -720,6 +722,7 @@
       </div>
       <div class="status-row">
         <span class="badge" id="themeBadge">테마: 전체</span>
+        <span class="badge" id="adminStatusBadge">일반 모드</span>
       </div>
     </header>
 
@@ -787,12 +790,15 @@
     <main id="houseGrid" class="house-grid"></main>
 
     <p class="footer-note">
-      등록한 내용과 리뷰·문의 기록은 현재 사용 중인 브라우저에 자동 저장됩니다.
+      등록한 내용과 리뷰 기록, 관리자 권한 상태는 현재 사용 중인 브라우저에 자동 저장됩니다.
     </p>
   </div>
 
   <script>
     const STORAGE_KEY = "adopt_house_market_simple_v1";
+    const ADMIN_AUTH_KEY = "adopt_house_admin_auth_v1";
+    const ADMIN_PIN = "5850";
+    const KAKAO_OPEN_URL = "https://open.kakao.com/o/ss6vyRvi";
 
     const THEMES = [
       "크리스마스",
@@ -827,10 +833,10 @@
     ];
 
     let houses = loadHouses();
+    let isAdmin = loadAdminAuth();
     let selectedPriceFilter = "all";
     let selectedThemeFilter = "all";
     let currentImageData = "";
-    let activeInquiryHouseId = null;
 
     const openDrawerBtn = document.getElementById("openDrawerBtn");
     const closeDrawerBtn = document.getElementById("closeDrawerBtn");
@@ -843,6 +849,9 @@
     const menuReviewBtn = document.getElementById("menuReviewBtn");
     const menuInquiryBtn = document.getElementById("menuInquiryBtn");
 
+    const adminPinInput = document.getElementById("adminPinInput");
+    const toggleAdminBtn = document.getElementById("toggleAdminBtn");
+    const adminStatusBadge = document.getElementById("adminStatusBadge");
     const clearAllBtn = document.getElementById("clearAllBtn");
     const themeBadge = document.getElementById("themeBadge");
 
@@ -869,12 +878,9 @@
     const closePhotoBtn = document.getElementById("closePhotoBtn");
 
     const inquiryModal = document.getElementById("inquiryModal");
+    const inquiryModalTitle = document.getElementById("inquiryModalTitle");
     const closeInquiryBtn = document.getElementById("closeInquiryBtn");
-    const inquiryHouseSelect = document.getElementById("inquiryHouseSelect");
-    const inquiryChatBox = document.getElementById("inquiryChatBox");
-    const inquiryForm = document.getElementById("inquiryForm");
-    const inquiryNickInput = document.getElementById("inquiryNickInput");
-    const inquiryTextInput = document.getElementById("inquiryTextInput");
+    const copyKakaoLinkBtn = document.getElementById("copyKakaoLinkBtn");
 
     function escapeHtml(text) {
       return String(text || "")
@@ -885,11 +891,42 @@
         .replace(/'/g, "&#39;");
     }
 
+    function loadAdminAuth() {
+      try {
+        return localStorage.getItem(ADMIN_AUTH_KEY) === "granted";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveAdminAuth(granted) {
+      try {
+        if (granted) {
+          localStorage.setItem(ADMIN_AUTH_KEY, "granted");
+        } else {
+          localStorage.removeItem(ADMIN_AUTH_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function syncAdminUI() {
+      if (isAdmin) {
+        adminStatusBadge.textContent = "관리자 권한";
+        adminStatusBadge.classList.add("admin-active");
+        toggleAdminBtn.textContent = "🔓 관리자 모드 끄기";
+        adminPinInput.style.display = "none";
+      } else {
+        adminStatusBadge.textContent = "일반 모드";
+        adminStatusBadge.classList.remove("admin-active");
+        toggleAdminBtn.textContent = "🔐 관리자 모드 켜기";
+        adminPinInput.style.display = "block";
+      }
+    }
+
     function normalizeHouse(item) {
       return {
         ...item,
-        reviews: Array.isArray(item.reviews) ? item.reviews : [],
-        inquiries: Array.isArray(item.inquiries) ? item.inquiries : []
+        reviews: Array.isArray(item.reviews) ? item.reviews : []
       };
     }
 
@@ -944,6 +981,30 @@
     closePhotoBtn.addEventListener("click", closePhotoModal);
     photoModal.addEventListener("click", (e) => {
       if (e.target === photoModal) closePhotoModal();
+    });
+
+    function openInquiryModal(houseId) {
+      const h = houseId ? houses.find((item) => item.id === houseId) : null;
+      inquiryModalTitle.textContent = h ? `🛒 ${h.name} 구매 / 문의` : "🛒 구매 / 문의";
+      inquiryModal.classList.add("open");
+    }
+
+    function closeInquiryModal() {
+      inquiryModal.classList.remove("open");
+    }
+
+    closeInquiryBtn.addEventListener("click", closeInquiryModal);
+    inquiryModal.addEventListener("click", (e) => {
+      if (e.target === inquiryModal) closeInquiryModal();
+    });
+
+    copyKakaoLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(KAKAO_OPEN_URL);
+        alert("오픈채팅 링크가 복사되었어요!");
+      } catch (e) {
+        alert(`${KAKAO_OPEN_URL} 여기로 와주세요.`);
+      }
     });
 
     function initThemes() {
@@ -1008,10 +1069,36 @@
 
     menuInquiryBtn.addEventListener("click", () => {
       setDrawer(false);
-      openInquiryModal(activeInquiryHouseId || (houses[0] && houses[0].id) || null);
+      openInquiryModal(null);
+    });
+
+    toggleAdminBtn.addEventListener("click", () => {
+      if (isAdmin) {
+        isAdmin = false;
+        saveAdminAuth(false);
+        adminPinInput.value = "";
+        syncAdminUI();
+        render();
+        setDrawer(false);
+        return;
+      }
+      if (adminPinInput.value.trim() === ADMIN_PIN) {
+        isAdmin = true;
+        saveAdminAuth(true);
+        adminPinInput.value = "";
+        syncAdminUI();
+        render();
+        setDrawer(false);
+      } else {
+        alert("관리자 PIN이 일치하지 않아요.");
+      }
     });
 
     clearAllBtn.addEventListener("click", () => {
+      if (!isAdmin) {
+        alert("관리자 모드에서만 전체 매물을 비울 수 있어요.");
+        return;
+      }
       if (confirm("등록된 하우스 매물을 모두 비울까요?")) {
         houses = [];
         saveHouses();
@@ -1103,8 +1190,7 @@
         memo,
         image: currentImageData,
         favorite: false,
-        reviews: [],
-        inquiries: []
+        reviews: []
       };
 
       const prevHouses = houses.slice();
@@ -1135,6 +1221,10 @@
     }
 
     function deleteHouse(id) {
+      if (!isAdmin) {
+        alert("관리자 모드에서만 매물을 삭제할 수 있어요.");
+        return;
+      }
       houses = houses.filter((h) => h.id !== id);
       saveHouses();
       render();
@@ -1182,95 +1272,6 @@
       render();
     }
 
-    function openInquiryModal(houseId) {
-      if (!houses.length) {
-        alert("구매 / 문의할 하우스가 아직 없어요.");
-        return;
-      }
-      const targetId = houseId && houses.some((h) => h.id === houseId) ? houseId : houses[0].id;
-      activeInquiryHouseId = targetId;
-
-      inquiryHouseSelect.innerHTML = houses
-        .map(
-          (h) =>
-            `<option value="${escapeHtml(h.id)}" ${h.id === targetId ? "selected" : ""}>${escapeHtml(h.name)} (${Number(h.price).toLocaleString()}원)</option>`
-        )
-        .join("");
-
-      renderInquiryChat();
-      inquiryModal.classList.add("open");
-      inquiryTextInput.focus();
-    }
-
-    function closeInquiryModal() {
-      inquiryModal.classList.remove("open");
-    }
-
-    closeInquiryBtn.addEventListener("click", closeInquiryModal);
-    inquiryModal.addEventListener("click", (e) => {
-      if (e.target === inquiryModal) closeInquiryModal();
-    });
-
-    inquiryHouseSelect.addEventListener("change", () => {
-      activeInquiryHouseId = inquiryHouseSelect.value;
-      renderInquiryChat();
-    });
-
-    function renderInquiryChat() {
-      const h = houses.find((item) => item.id === activeInquiryHouseId);
-      if (!h) {
-        inquiryChatBox.innerHTML = `<div class="chat-meta">하우스를 선택해 주세요.</div>`;
-        return;
-      }
-      const msgs = h.inquiries || [];
-      if (!msgs.length) {
-        inquiryChatBox.innerHTML = `<div class="chat-meta">구매 / 문의 기록이 아직 없어요. 아래에서 메시지를 보내 보세요.</div>`;
-        return;
-      }
-      inquiryChatBox.innerHTML = msgs
-        .map(
-          (m) => `
-          <div class="chat-msg">
-            <div class="chat-meta">${escapeHtml(m.sender || "구매자")} · ${escapeHtml(m.time || "")}</div>
-            <div>${escapeHtml(m.text)}</div>
-          </div>
-        `
-        )
-        .join("");
-      inquiryChatBox.scrollTop = inquiryChatBox.scrollHeight;
-    }
-
-    inquiryForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!activeInquiryHouseId) return;
-      const text = inquiryTextInput.value.trim();
-      if (!text) return;
-      const sender = inquiryNickInput.value.trim() || "구매자";
-      const now = new Date();
-      const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-
-      houses = houses.map((h) => {
-        if (h.id !== activeInquiryHouseId) return h;
-        return {
-          ...h,
-          inquiries: [
-            ...(h.inquiries || []),
-            {
-              id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 5),
-              sender,
-              text,
-              time
-            }
-          ]
-        };
-      });
-
-      saveHouses();
-      inquiryTextInput.value = "";
-      renderInquiryChat();
-      render();
-    });
-
     function render() {
       applyThemeStyle(selectedThemeFilter);
       const q = searchInput.value.trim().toLowerCase();
@@ -1308,7 +1309,6 @@
           const safeId = escapeHtml(h.id);
           const reviews = (h.reviews || []).slice(0, 3);
           const totalReviews = (h.reviews || []).length;
-          const inquiries = h.inquiries || [];
           const imgHtml = h.image
             ? `<img src="${escapeHtml(h.image)}" alt="${escapeHtml(h.name)}" />`
             : `<div class="img-placeholder">🏠 사진 보기</div>`;
@@ -1324,6 +1324,12 @@
                 )
                 .join("")
             : `<div style="font-size:0.66rem; color:var(--text-sub);">리뷰 없음</div>`;
+
+          const deleteBtnHtml = isAdmin
+            ? `<div style="display:flex; justify-content:flex-end;">
+                 <button type="button" class="mini-card-btn btn-red" onclick="deleteHouse('${safeId}')">삭제</button>
+               </div>`
+            : "";
 
           return `
             <article class="house-card">
@@ -1345,7 +1351,7 @@
 
                 <div class="cta-pair">
                   <button type="button" class="mini-card-btn btn-green" onclick="openInquiryModal('${safeId}')">
-                    구매/문의 (${inquiries.length})
+                    구매/문의
                   </button>
                   <button type="button" class="mini-card-btn btn-soft" onclick="focusReview('${safeId}')">
                     리뷰 (${totalReviews})
@@ -1370,9 +1376,7 @@
                   <div class="review-list">${reviewHtml}</div>
                 </div>
 
-                <div style="display:flex; justify-content:flex-end;">
-                  <button type="button" class="mini-card-btn btn-red" onclick="deleteHouse('${safeId}')">삭제</button>
-                </div>
+                ${deleteBtnHtml}
               </div>
             </article>
           `;
@@ -1382,6 +1386,7 @@
 
     searchInput.addEventListener("input", render);
 
+    syncAdminUI();
     initThemes();
     render();
   </script>
