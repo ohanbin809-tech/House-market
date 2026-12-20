@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하치와레 하우스 마켓 | 입양하세요 집 거래소</title>
+  <style>
+    :root {
+      --bg-main: #eef7ff;
+      --bg-card: #ffffff;
+      --bg-soft: #dff0ff;
+      --sky-main: #6bb5f5;
+      --sky-dark: #3e8ed6;
+      --accent-mint: #7fd8be;
+      --accent-pink: #ff8fb1;
+      --text-main: #23384d;
+      --text-sub: #627d98;
+      --border-soft: #cde4fa;
+      --shadow-soft: 0 8px 24px rgba(78, 148, 212, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-main);
+      background-color: var(--bg-main);
+      /* 전체 배경: 하치와레 감성의 하늘색 도트 & 파스텔 그라데이션 */
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(127, 216, 190, 0.28) 0%, transparent 28%),
+        radial-gradient(circle at 88% 14%, rgba(255, 182, 206, 0.28) 0%, transparent 28%),
+        radial-gradient(#9fd0fa 1.3px, transparent 1.3px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      padding-bottom: 64px;
+    }
+
+    /* 상단 하치와레 장식 배너 */
+    .hachi-top-bar {
+      background: linear-gradient(90deg, #b8e0ff 0%, #d8efff 50%, #b8e0ff 100%);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #2c5d8a;
+      letter-spacing: -0.2px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+    }
+
+    /* 헤더 */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hachi-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--sky-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      box-shadow: var(--shadow-soft);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .hachi-badge::after {
+      content: "∧";
+      position: absolute;
+      top: -11px;
+      font-size: 0.9rem;
+      color: var(--sky-dark);
+      font-weight: 900;
+    }
+
+    .main-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #1f3b57;
+      line-height: 1.2;
+    }
+
+    .sub-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sky-dark);
+      letter-spacing: 0.06em;
+      margin-top: 3px;
+    }
+
+    .btn-add {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(78, 148, 212, 0.12);
+      transition: transform 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-add:hover {
+      background: var(--bg-soft);
+      transform: translateY(-1px);
+    }
+
+    /* 카운트 섹션 */
+    .count-section {
+      margin-bottom: 14px;
+    }
+
+    .count-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: #1f3b57;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .count-num {
+      color: var(--sky-dark);
+    }
+
+    .count-desc {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* 필터 & 정렬 영역 */
+    .filter-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      background: var(--bg-soft);
+    }
+
+    .chip.active {
+      background: var(--sky-dark);
+      color: #ffffff;
+      border-color: var(--sky-dark);
+    }
+
+    .sort-select {
+      margin-left: auto;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* 검색창 */
+    .search-box {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      box-shadow: 0 3px 10px rgba(78, 148, 212, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .search-box:focus {
+      border-color: var(--sky-main);
+    }
+
+    .search-box::placeholder {
+      color: #8da6bd;
+    }
+
+    /* 집 카드 리스트 */
+    .house-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .house-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.16s ease;
+    }
+
+    .house-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .house-thumb {
+      width: 100%;
+      height: 195px;
+      background: linear-gradient(135deg, #d7ecff 0%, #eaf6ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .house-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-placeholder {
+      text-align: center;
+      color: var(--sky-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .thumb-placeholder span {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 4px;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .house-body {
+      padding: 15px 16px 16px;
+    }
+
+    .house-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .house-name {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #1f3b57;
+    }
+
+    .house-price {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--sky-dark);
+      background: var(--bg-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .house-meta {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .house-memo {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #3a536b;
+      background: #f5faff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-soft);
+    }
+
+    .house-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-sub);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini.del:hover {
+      color: #d94862;
+      border-color: #ffc2ce;
+      background: #fff5f7;
+    }
+
+    /* 빈 상태 안내 */
+    .empty-guide {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed var(--border-soft);
+      border-radius: 20px;
+      padding: 22px 16px;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 48, 74, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(27, 68, 108, 0.22);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+      color: #1f3b57;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: #35526e;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--sky-main);
+    }
+
+    .form-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-cancel {
+      background: #f0f6fc;
+      color: var(--text-sub);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      background: var(--sky-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="hachi-top-bar">
+    🐾 하치와레의 입양하세요 하우스 마켓 · 왠지 잘 될 것 같은 기분! 🐾
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="title-wrap">
+        <div class="hachi-badge" aria-hidden="true">🐱</div>
+        <div>
+          <h1 class="main-title">하우스 마켓</h1>
+          <div class="sub-title">HACHIWARE ADOPT ME HOUSE SHOP</div>
+        </div>
+      </div>
+      <button type="button" class="btn-add" id="openModalBtn">+ 집 등록하기</button>
+    </header>
+
+    <section class="count-section">
+      <h2 class="count-title">
+        전체 하우스 <span class="count-num" id="houseCount">0</span>
+      </h2>
+      <p class="count-desc">하치와레 감성의 테마 하우스를 찾아보세요.</p>
+    </section>
+
+    <section class="filter-area">
+      <div class="filter-row" id="priceChips">
+        <button type="button" class="chip active" data-filter="all">전체</button>
+        <button type="button" class="chip" data-filter="6000">6천원대</button>
+        <button type="button" class="chip" data-filter="7000">7천원대</button>
+        <button type="button" class="chip" data-filter="8000">8천원대</button>
+        <button type="button" class="chip" data-filter="9000">9천원~</button>
+        <button type="button" class="chip" data-filter="fav">♥ 찜한 집</button>
+      </div>
+
+      <div class="filter-row">
+        <select class="sort-select" id="sortSelect" aria-label="정렬 기준">
+          <option value="latest">최신순</option>
+          <option value="priceAsc">낮은 가격순</option>
+          <option value="priceDesc">높은 가격순</option>
+        </select>
+      </div>
+    </section>
+
+    <input
+      type="text"
+      class="search-box"
+      id="searchInput"
+      placeholder="하우스 이름 / 로블록스 닉네임 검색"
+    />
+
+    <main class="house-list" id="houseList"></main>
+
+    <div class="empty-guide" id="emptyGuide">
+      사진과 정보는 ‘집 등록하기’에서 추가하거나 수정할 수 있어요.<br />
+      등록한 내용은 현재 사용 중인 브라우저에 자동 저장됩니다.
+    </div>
+  </div>
+
+  <!-- 집 등록 모달 -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 class="modal-title" id="modalTitle">🏠 입양하세요 집 등록하기</h3>
+      <form id="houseForm">
+        <div class="form-group">
+          <label class="form-label" for="houseName">하우스 이름 *</label>
+          <input class="form-input" id="houseName" type="text" required placeholder="예: 하치와레 하늘빛 다락방 하우스" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="robloxNick">로블록스 닉네임 *</label>
+          <input class="form-input" id="robloxNick" type="text" required placeholder="예: hachiware_lover123" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="housePrice">가격 (원 단위 숫자로 입력) *</label>
+          <input class="form-input" id="housePrice" type="number" min="0" step="100" required placeholder="예: 7500" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="houseSize">집 크기 / 테마</label>
+          <input class="form-input" id="houseSize" type="text" placeholder="예: 타이니 하우스 / 파스텔 하늘 테마" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="housePhoto">집 스크린샷 사진</label>
+          <input class="form-input" id="housePhoto" type="file" accept="image/*" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="houseMemo">거래 메모 / 자랑 포인트</label>
+          <textarea class="form-textarea" id="houseMemo" placeholder="예: 인테리어 풀세팅 완료! 서버 접속 시간은 저녁 8시 이후예요."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="closeModalBtn">취소</button>
+          <button type="submit" class="btn-submit">등록하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "hachiware_adopt_me_houses_v1";
+
+    let houses = loadHouses();
+    let currentFilter = "all";
+    let currentSort = "latest";
+    let searchQuery = "";
+
+    const houseListEl = document.getElementById("houseList");
+    const houseCountEl = document.getElementById("houseCount");
+    const emptyGuideEl = document.getElementById("emptyGuide");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const houseForm = document.getElementById("houseForm");
+
+    function loadHouses() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHouses() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(houses));
+      } catch (e) {
+        alert("사진 용량이 커서 브라우저 저장 공간이 부족할 수 있어요. 더 작은 이미지를 사용해 주세요!");
+      }
+    }
+
+    function matchesPriceFilter(price, filter) {
+      if (filter === "all") return true;
+      if (filter === "fav") return false;
+      const num = Number(price) || 0;
+      if (filter === "6000") return num >= 6000 && num < 7000;
+      if (filter === "7000") return num >= 7000 && num < 8000;
+      if (filter === "8000") return num >= 8000 && num < 9000;
+      if (filter === "9000") return num >= 9000;
+      return true;
+    }
+
+    function getFilteredHouses() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = houses.filter((item) => {
+        if (currentFilter === "fav" && !item.fav) return false;
+        if (currentFilter !== "fav" && !matchesPriceFilter(item.price, currentFilter)) return false;
+
+        if (!q) return true;
+        const nameMatch = (item.name || "").toLowerCase().includes(q);
+        const nickMatch = (item.nick || "").toLowerCase().includes(q);
+        const themeMatch = (item.theme || "").toLowerCase().includes(q);
+        return nameMatch || nickMatch || themeMatch;
+      });
+
+      return filtered.sort((a, b) => {
+        if (currentSort === "priceAsc") return Number(a.price) - Number(b.price);
+        if (currentSort === "priceDesc") return Number(b.price) - Number(a.price);
+        return Number(b.createdAt) - Number(a.createdAt);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      const list = getFilteredHouses();
+      houseCountEl.textContent = list.length;
+
+      if (list.length === 0) {
+        houseListEl.innerHTML = "";
+        emptyGuideEl.style.display = "block";
+        return;
+      }
+
+      emptyGuideEl.style.display = "none";
+      houseListEl.innerHTML = list
+        .map((item) => {
+          const priceText = Number(item.price || 0).toLocaleString("ko-KR") + "원";
+          const thumbHtml = item.photo
+            ? `<img src="${item.photo}" alt="${escapeHtml(item.name)}" />`
+            : `<div class="thumb-placeholder"><span>🐾</span>하치와레 하우스 사진 없음</div>`;
+
+          return `
+            <article class="house-card">
+              <div class="house-thumb">
+                ${thumbHtml}
+                <button
+                  type="button"
+                  class="fav-btn"
+                  onclick="toggleFav('${item.id}')"
+                  aria-label="찜하기"
+                  title="찜하기"
+                >${item.fav ? "♥" : "♡"}</button>
+              </div>
+              <div class="house-body">
+                <div class="house-top">
+                  <h3 class="house-name">${escapeHtml(item.name)}</h3>
+                  <span class="house-price">${priceText}</span>
+                </div>
+                <div class="house-meta">
+                  <span>🎮 닉네임: <strong>${escapeHtml(item.nick)}</strong></span>
+                  ${item.theme ? `<span>🏡 ${escapeHtml(item.theme)}</span>` : ""}
+                </div>
+                ${item.memo ? `<p class="house-memo">${escapeHtml(item.memo)}</p>` : ""}
+                <div class="house-actions">
+                  <button type="button" class="btn-mini del" onclick="deleteHouse('${item.id}')">삭제</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.toggleFav = function (id) {
+      houses = houses.map((h) => (h.id === id ? { ...h, fav: !h.fav } : h));
+      saveHouses();
+      render();
+    };
+
+    window.deleteHouse = function (id) {
+      if (!confirm("이 하우스 글을 삭제할까요?")) return;
+      houses = houses.filter((h) => h.id !== id);
+      saveHouses();
+      render();
+    };
+
+    // 필터 버튼 이벤트
+    document.querySelectorAll("#priceChips .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#priceChips .chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    // 정렬 이벤트
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      currentSort = e.target.value;
+      render();
+    });
+
+    // 검색 이벤트
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    // 모달 열기/닫기
+    document.getElementById("openModalBtn").addEventListener("click", () => {
+      modalBackdrop.classList.add("open");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modalBackdrop.classList.remove("open");
+    });
+
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) {
+        modalBackdrop.classList.remove("open");
+      }
+    });
+
+    // 폼 제출
+    houseForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("houseName").value.trim();
+      const nick = document.getElementById("robloxNick").value.trim();
+      const price = Number(document.getElementById("housePrice").value) || 0;
+      const theme = document.getElementById("houseSize").value.trim();
+      const memo = document.getElementById("houseMemo").value.trim();
+      const fileInput = document.getElementById("housePhoto");
+      const file = fileInput.files && fileInput.files[0];
+
+      const createEntry = (photoDataUrl) => {
+        const newHouse = {
+          id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+          name,
+          nick,
+          price,
+          theme,
+          memo,
+          photo: photoDataUrl || "",
+          fav: false,
+          createdAt: Date.now()
+        };
+        houses.unshift(newHouse);
+        saveHouses();
+        render();
+        houseForm.reset();
+        modalBackdrop.classList.remove("open");
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => createEntry(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        createEntry("");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
