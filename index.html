@@ -623,7 +623,7 @@
       <button type="button" class="fav-btn" id="closeDrawerBtn">닫기</button>
     </div>
 
-    <button type="button" class="drawer-btn primary" id="openUploadBtn" style="display: none;">
+    <button type="button" class="drawer-btn primary" id="openUploadBtn">
       + 집 매물 올리기
     </button>
 
@@ -636,14 +636,14 @@
     </button>
 
     <div class="pin-box">
-      <label for="adminPinInput">관리자 PIN</label>
-      <input id="adminPinInput" type="password" placeholder="PIN 번호 입력" />
+      <label for="adminPinInput">관리자 PIN (선택)</label>
+      <input id="adminPinInput" type="password" placeholder="5850 입력 시 관리자 표시" />
       <button type="button" class="drawer-btn" id="toggleAdminBtn">
-        🔐 관리자 권한 켜기
+        🔐 관리자 표시 켜기
       </button>
     </div>
 
-    <button type="button" class="drawer-btn" id="clearAllBtn" style="display: none; color: var(--accent-red);">
+    <button type="button" class="drawer-btn" id="clearAllBtn" style="color: var(--accent-red);">
       🗑️ 전체 매물 비우기
     </button>
   </aside>
@@ -679,7 +679,7 @@
       </div>
       <div class="status-row">
         <span class="badge" id="themeBadge">테마: 전체</span>
-        <span class="badge" id="adminBadge">일반 모드</span>
+        <span class="badge" id="adminBadge">판매소 모드</span>
       </div>
     </header>
 
@@ -703,26 +703,26 @@
 
     <section class="form-panel" id="uploadPanel" style="display: none;">
       <div style="display: flex; justify-content: space-between; align-items: center;">
-        <strong>🏠 집 매물 올리기 (관리자 전용)</strong>
+        <strong>🏠 집 매물 올리기</strong>
         <button type="button" class="fav-btn" id="closeUploadBtn">접기</button>
       </div>
-      <form id="houseForm">
+      <div id="houseForm">
         <div class="form-grid">
           <div class="field">
             <label for="houseName">하우스 이름 *</label>
-            <input id="houseName" type="text" placeholder="예: 눈꽃 크리스마스 하우스" required />
+            <input id="houseName" type="text" placeholder="예: 눈꽃 크리스마스 하우스" />
           </div>
           <div class="field">
             <label for="housePrice">가격 (숫자 입력) *</label>
-            <input id="housePrice" type="number" min="0" step="any" placeholder="예: 6500" required />
+            <input id="housePrice" type="number" min="0" step="any" placeholder="예: 6500" />
           </div>
           <div class="field">
             <label for="houseTheme">테마 선택 *</label>
-            <select id="houseTheme" required></select>
+            <select id="houseTheme"></select>
           </div>
           <div class="field">
             <label for="nickname">닉네임 *</label>
-            <input id="nickname" type="text" placeholder="예: 판매자" required />
+            <input id="nickname" type="text" placeholder="예: 판매자" />
           </div>
           <div class="field full">
             <label for="houseImage">사진 (선택)</label>
@@ -738,22 +738,21 @@
           </div>
         </div>
         <div class="btn-row">
-          <button type="submit" class="action-btn btn-dark">매물 등록</button>
-          <button type="reset" class="action-btn btn-soft" id="resetBtn">초기화</button>
+          <button type="button" class="action-btn btn-dark" id="submitHouseBtn">매물 등록</button>
+          <button type="button" class="action-btn btn-soft" id="resetBtn">초기화</button>
         </div>
-      </form>
+      </div>
     </section>
 
     <main id="houseGrid" class="house-grid"></main>
 
     <p class="footer-note">
-      사진과 정보는 관리자 모드에서 추가하거나 삭제할 수 있어요.<br />
       등록한 내용과 리뷰·문의 기록은 현재 사용 중인 브라우저에 자동 저장됩니다.
     </p>
   </div>
 
   <script>
-    const STORAGE_KEY = "adopt_house_market_circle_v1";
+    const STORAGE_KEY = "adopt_house_market_simple_v1";
     const ADMIN_PIN = "5850";
 
     const THEMES = [
@@ -792,7 +791,7 @@
     let selectedPriceFilter = "all";
     let selectedThemeFilter = "all";
     let currentImageData = "";
-    let isAdmin = false;
+    let isAdminBadgeOn = false;
     let activeInquiryHouseId = null;
 
     const openDrawerBtn = document.getElementById("openDrawerBtn");
@@ -818,14 +817,15 @@
     const totalHeading = document.getElementById("totalHeading");
     const houseGrid = document.getElementById("houseGrid");
 
-    const houseForm = document.getElementById("houseForm");
     const houseNameInput = document.getElementById("houseName");
     const housePriceInput = document.getElementById("housePrice");
     const houseThemeSelect = document.getElementById("houseTheme");
     const nicknameInput = document.getElementById("nickname");
     const houseImageInput = document.getElementById("houseImage");
+    const memoInput = document.getElementById("memo");
     const imagePreview = document.getElementById("imagePreview");
     const clearImageBtn = document.getElementById("clearImageBtn");
+    const submitHouseBtn = document.getElementById("submitHouseBtn");
     const resetBtn = document.getElementById("resetBtn");
 
     const inquiryModal = document.getElementById("inquiryModal");
@@ -867,8 +867,10 @@
     function saveHouses() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(houses));
+        return true;
       } catch (e) {
-        alert("저장 공간이 부족해요. 더 작은 사진을 사용해 보세요!");
+        alert("저장 공간이 부족해요! 사진을 빼고 다시 등록해 보세요.");
+        return false;
       }
     }
 
@@ -920,9 +922,9 @@
     drawerBackdrop.addEventListener("click", () => setDrawer(false));
 
     openUploadBtn.addEventListener("click", () => {
-      if (!isAdmin) return;
       uploadPanel.style.display = "block";
       setDrawer(false);
+      uploadPanel.scrollIntoView({ behavior: "smooth", block: "start" });
       houseNameInput.focus();
     });
 
@@ -946,44 +948,29 @@
       openInquiryModal(activeInquiryHouseId || (houses[0] && houses[0].id) || null);
     });
 
-    function updateAdminUI() {
-      if (isAdmin) {
-        adminBadge.textContent = "관리자 모드 ON";
-        adminBadge.classList.add("admin-on");
-        toggleAdminBtn.textContent = "🔓 관리자 권한 끄기";
-        openUploadBtn.style.display = "block";
-        clearAllBtn.style.display = "block";
-      } else {
-        adminBadge.textContent = "일반 모드";
-        adminBadge.classList.remove("admin-on");
-        toggleAdminBtn.textContent = "🔐 관리자 권한 켜기";
-        openUploadBtn.style.display = "none";
-        clearAllBtn.style.display = "none";
-        uploadPanel.style.display = "none";
-      }
-      render();
-    }
-
     toggleAdminBtn.addEventListener("click", () => {
-      if (isAdmin) {
-        isAdmin = false;
+      if (isAdminBadgeOn) {
+        isAdminBadgeOn = false;
         adminPinInput.value = "";
-        updateAdminUI();
+        adminBadge.textContent = "판매소 모드";
+        adminBadge.classList.remove("admin-on");
+        toggleAdminBtn.textContent = "🔐 관리자 표시 켜기";
         setDrawer(false);
         return;
       }
       if (adminPinInput.value.trim() === ADMIN_PIN) {
-        isAdmin = true;
+        isAdminBadgeOn = true;
         adminPinInput.value = "";
-        updateAdminUI();
+        adminBadge.textContent = "관리자 모드 ON";
+        adminBadge.classList.add("admin-on");
+        toggleAdminBtn.textContent = "🔓 관리자 표시 끄기";
         setDrawer(false);
       } else {
-        alert("관리자 PIN 번호가 맞지 않아요!");
+        alert("PIN 번호는 5850이에요.");
       }
     });
 
     clearAllBtn.addEventListener("click", () => {
-      if (!isAdmin) return;
       if (confirm("등록된 하우스 매물을 모두 비울까요?")) {
         houses = [];
         saveHouses();
@@ -1030,30 +1017,43 @@
       setPreview("");
     });
 
-    resetBtn.addEventListener("click", () => {
-      setPreview("");
+    function resetHouseFields() {
+      houseNameInput.value = "";
+      housePriceInput.value = "";
+      nicknameInput.value = "";
+      memoInput.value = "";
+      houseImageInput.value = "";
       houseThemeSelect.selectedIndex = 0;
-    });
+      setPreview("");
+    }
 
-    houseForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!isAdmin) {
-        alert("관리자 권한을 켠 상태에서만 매물을 올릴 수 있어요!");
-        return;
-      }
+    resetBtn.addEventListener("click", resetHouseFields);
 
+    submitHouseBtn.addEventListener("click", () => {
       const name = houseNameInput.value.trim();
-      const price = Number(housePriceInput.value);
-      const theme = houseThemeSelect.value;
+      const rawPrice = housePriceInput.value.trim();
+      const price = rawPrice === "" ? NaN : Number(rawPrice);
+      const theme = houseThemeSelect.value || THEMES[0];
       const nickname = nicknameInput.value.trim();
       const memo = memoInput.value.trim();
 
-      if (!name || Number.isNaN(price) || price < 0 || !nickname || !theme) {
-        alert("하우스 이름, 가격, 테마, 닉네임을 입력해 주세요!");
+      if (!name) {
+        alert("하우스 이름을 입력해 주세요!");
+        houseNameInput.focus();
+        return;
+      }
+      if (Number.isNaN(price) || price < 0) {
+        alert("가격을 숫자로 입력해 주세요!");
+        housePriceInput.focus();
+        return;
+      }
+      if (!nickname) {
+        alert("닉네임을 입력해 주세요!");
+        nicknameInput.focus();
         return;
       }
 
-      houses.unshift({
+      const nextHouse = {
         id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 6),
         name,
         price,
@@ -1064,14 +1064,27 @@
         favorite: false,
         reviews: [],
         inquiries: []
-      });
+      };
 
-      saveHouses();
-      render();
-      houseForm.reset();
-      houseThemeSelect.selectedIndex = 0;
-      setPreview("");
+      const prevHouses = houses.slice();
+      houses = [nextHouse, ...houses];
+
+      if (!saveHouses()) {
+        houses = prevHouses;
+        return;
+      }
+
+      selectedPriceFilter = "all";
+      selectedThemeFilter = "all";
+      pricePillRow.querySelectorAll(".pill-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.price === "all");
+      });
+      themeSelectFilter.value = "all";
+      searchInput.value = "";
+
+      resetHouseFields();
       uploadPanel.style.display = "none";
+      render();
     });
 
     function toggleFavorite(id) {
@@ -1081,7 +1094,6 @@
     }
 
     function deleteHouse(id) {
-      if (!isAdmin) return;
       houses = houses.filter((h) => h.id !== id);
       saveHouses();
       render();
@@ -1130,7 +1142,6 @@
     }
 
     function deleteReview(houseId, reviewId) {
-      if (!isAdmin) return;
       houses = houses.map((h) => {
         if (h.id !== houseId) return h;
         return {
@@ -1278,7 +1289,7 @@
                   (r) => `
                   <div class="review-item">
                     <div><strong>${escapeHtml(r.author)}</strong> (${"★".repeat(Number(r.rating) || 5)}): ${escapeHtml(r.comment)}</div>
-                    ${isAdmin ? `<button type="button" class="fav-btn" style="padding:2px 6px; font-size:0.72rem;" onclick="deleteReview('${safeId}', '${escapeHtml(r.id)}')">삭제</button>` : ""}
+                    <button type="button" class="fav-btn" style="padding:2px 6px; font-size:0.72rem;" onclick="deleteReview('${safeId}', '${escapeHtml(r.id)}')">삭제</button>
                   </div>
                 `
                 )
@@ -1327,13 +1338,9 @@
                   <div class="review-list">${reviewHtml}</div>
                 </div>
 
-                ${
-                  isAdmin
-                    ? `<div style="display:flex; justify-content:flex-end; margin-top:4px;">
-                        <button type="button" class="action-btn btn-red" style="padding:6px 10px; font-size:0.8rem;" onclick="deleteHouse('${safeId}')">매물 삭제</button>
-                      </div>`
-                    : ""
-                }
+                <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+                  <button type="button" class="action-btn btn-red" style="padding:6px 10px; font-size:0.8rem;" onclick="deleteHouse('${safeId}')">매물 삭제</button>
+                </div>
               </div>
             </article>
           `;
