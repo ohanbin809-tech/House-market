@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>입양하세요 집 판ㅁH소</title>
+  <title>입양하세요 집 판매소</title>
   <style>
     :root {
-      --bg-base: #f4ede2;
+      --bg-base: #e6f3fc;
       --card-bg: #ffffff;
       --chip-bg: #efe6d8;
       --chip-border: #dfd2be;
@@ -28,42 +28,42 @@
 
     body {
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: var(--bg-base);
+      background: linear-gradient(180deg, #dceffC 0%, #eef7fd 55%, #ffffff 100%);
       color: var(--text-main);
       min-height: 100vh;
       padding: 16px 10px 44px;
       transition: background 0.25s ease;
     }
 
-    body.theme-크리스마스 { background: linear-gradient(180deg, #e3f5ec 0%, #f4ede2 55%, #fff5f5 100%); }
-    body.theme-모던 { background: linear-gradient(180deg, #e8edf2 0%, #f4ede2 100%); }
-    body.theme-바닷속 { background: linear-gradient(180deg, #d7f2ff 0%, #f4ede2 100%); }
-    body.theme-아파트 { background: linear-gradient(180deg, #e7eefb 0%, #f4ede2 100%); }
-    body.theme-할로윈 { background: linear-gradient(180deg, #ffecd2 0%, #f4ede2 100%); }
-    body.theme-다크 { background: linear-gradient(180deg, #dfe4ea 0%, #f4ede2 100%); }
-    body.theme-그라인딩 { background: linear-gradient(180deg, #e3faf2 0%, #f4ede2 100%); }
-    body.theme-만화 { background: linear-gradient(180deg, #fff4cc 0%, #f4ede2 100%); }
-    body.theme-핑크 { background: linear-gradient(180deg, #ffe3ec 0%, #f4ede2 100%); }
-    body.theme-큐트코어 { background: linear-gradient(180deg, #fff0f6 0%, #f4ede2 100%); }
-    body.theme-섬 { background: linear-gradient(180deg, #d8f8e1 0%, #f4ede2 100%); }
-    body.theme-성 { background: linear-gradient(180deg, #f3e2fc 0%, #f4ede2 100%); }
-    body.theme-트윈코어 { background: linear-gradient(180deg, #e7e1ff 0%, #f4ede2 100%); }
-    body.theme-고딕풍 { background: linear-gradient(180deg, #e6e3ec 0%, #f4ede2 100%); }
-    body.theme-핑크-큐트코어 { background: linear-gradient(180deg, #ffdeeb 0%, #f4ede2 100%); }
-    body.theme-동물 { background: linear-gradient(180deg, #fff2dc 0%, #f4ede2 100%); }
-    body.theme-겨울 { background: linear-gradient(180deg, #e3f3ff 0%, #f4ede2 100%); }
-    body.theme-오두막 { background: linear-gradient(180deg, #f6ead9 0%, #f4ede2 100%); }
-    body.theme-가을 { background: linear-gradient(180deg, #ffe5c2 0%, #f4ede2 100%); }
-    body.theme-자연 { background: linear-gradient(180deg, #e6f7ea 0%, #f4ede2 100%); }
-    body.theme-숲 { background: linear-gradient(180deg, #d9f2b4 0%, #f4ede2 100%); }
-    body.theme-도시-거리 { background: linear-gradient(180deg, #dee7ff 0%, #f4ede2 100%); }
-    body.theme-프래피 { background: linear-gradient(180deg, #d8ecff 0%, #f4ede2 100%); }
-    body.theme-캔디랜드 { background: linear-gradient(180deg, #ffe0f0 0%, #f4ede2 100%); }
-    body.theme-사이버 { background: linear-gradient(180deg, #dcd5ff 0%, #f4ede2 100%); }
-    body.theme-구조물 { background: linear-gradient(180deg, #e3edf5 0%, #f4ede2 100%); }
-    body.theme-일본 { background: linear-gradient(180deg, #ffe6ee 0%, #f4ede2 100%); }
-    body.theme-해변 { background: linear-gradient(180deg, #d2f6fa 0%, #f4ede2 100%); }
-    body.theme-빅토리안 { background: linear-gradient(180deg, #f6ebf9 0%, #f4ede2 100%); }
+    body.theme-크리스마스 { background: linear-gradient(180deg, #d7eefb 0%, #edf7fd 55%, #ffffff 100%); }
+    body.theme-모던 { background: linear-gradient(180deg, #d8ecfa 0%, #eef7fd 100%); }
+    body.theme-바닷속 { background: linear-gradient(180deg, #cdebfa 0%, #eef7fd 100%); }
+    body.theme-아파트 { background: linear-gradient(180deg, #d9ecfb 0%, #eef7fd 100%); }
+    body.theme-할로윈 { background: linear-gradient(180deg, #dceffc 0%, #eef7fd 100%); }
+    body.theme-다크 { background: linear-gradient(180deg, #d5eaf9 0%, #eef7fd 100%); }
+    body.theme-그라인딩 { background: linear-gradient(180deg, #d8effb 0%, #eef7fd 100%); }
+    body.theme-만화 { background: linear-gradient(180deg, #def0fc 0%, #eef7fd 100%); }
+    body.theme-핑크 { background: linear-gradient(180deg, #ddeefc 0%, #eef7fd 100%); }
+    body.theme-큐트코어 { background: linear-gradient(180deg, #dff1fd 0%, #eef7fd 100%); }
+    body.theme-섬 { background: linear-gradient(180deg, #d6eefb 0%, #eef7fd 100%); }
+    body.theme-성 { background: linear-gradient(180deg, #daedfc 0%, #eef7fd 100%); }
+    body.theme-트윈코어 { background: linear-gradient(180deg, #d9ecfc 0%, #eef7fd 100%); }
+    body.theme-고딕풍 { background: linear-gradient(180deg, #d7ebfa 0%, #eef7fd 100%); }
+    body.theme-핑크-큐트코어 { background: linear-gradient(180deg, #def0fc 0%, #eef7fd 100%); }
+    body.theme-동물 { background: linear-gradient(180deg, #dcf0fc 0%, #eef7fd 100%); }
+    body.theme-겨울 { background: linear-gradient(180deg, #d4ecfc 0%, #eef7fd 100%); }
+    body.theme-오두막 { background: linear-gradient(180deg, #d9eefb 0%, #eef7fd 100%); }
+    body.theme-가을 { background: linear-gradient(180deg, #dceffc 0%, #eef7fd 100%); }
+    body.theme-자연 { background: linear-gradient(180deg, #d7effb 0%, #eef7fd 100%); }
+    body.theme-숲 { background: linear-gradient(180deg, #d5eefa 0%, #eef7fd 100%); }
+    body.theme-도시-거리 { background: linear-gradient(180deg, #d8ecfc 0%, #eef7fd 100%); }
+    body.theme-프래피 { background: linear-gradient(180deg, #d3ebfc 0%, #eef7fd 100%); }
+    body.theme-캔디랜드 { background: linear-gradient(180deg, #def0fc 0%, #eef7fd 100%); }
+    body.theme-사이버 { background: linear-gradient(180deg, #d8ebfc 0%, #eef7fd 100%); }
+    body.theme-구조물 { background: linear-gradient(180deg, #d7ecfa 0%, #eef7fd 100%); }
+    body.theme-일본 { background: linear-gradient(180deg, #dceffc 0%, #eef7fd 100%); }
+    body.theme-해변 { background: linear-gradient(180deg, #d2ecfb 0%, #eef7fd 100%); }
+    body.theme-빅토리안 { background: linear-gradient(180deg, #daedfc 0%, #eef7fd 100%); }
 
     .container {
       max-width: 980px;
@@ -360,7 +360,6 @@
       color: var(--accent-red);
     }
 
-    /* 반으로 줄인 컴팩트 2열 카드 비율 */
     .house-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
