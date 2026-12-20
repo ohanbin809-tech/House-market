@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>입양하세요 집 판매소</title>
+  <title>입양하세요 집 판ㅁH소</title>
   <style>
     :root {
       --bg-base: #fff9fb;
@@ -282,7 +282,7 @@
       color: var(--text-main);
     }
 
-    .admin-box input, .form-panel input, .form-panel select, .form-panel textarea {
+    .admin-box input, .form-panel input, .form-panel select, .form-panel textarea, .modal-body input, .modal-body select, .modal-body textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
@@ -496,6 +496,13 @@
       font-weight: 700;
       cursor: pointer;
       line-height: 1.15;
+    }
+
+    .admin-card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 3px;
+      margin-top: 1px;
     }
 
     .review-box {
@@ -715,6 +722,49 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>✏️ 집 매물 수정</strong>
+        <button type="button" class="fav-btn" id="closeEditBtn">닫기</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="editHouseName">하우스 이름 *</label>
+          <input id="editHouseName" type="text" />
+        </div>
+        <div class="field">
+          <label for="editHousePrice">가격 (숫자 입력) *</label>
+          <input id="editHousePrice" type="number" min="0" step="any" />
+        </div>
+        <div class="field">
+          <label for="editHouseTheme">테마 선택 *</label>
+          <select id="editHouseTheme"></select>
+        </div>
+        <div class="field">
+          <label for="editNickname">닉네임 *</label>
+          <input id="editNickname" type="text" />
+        </div>
+        <div class="field">
+          <label for="editHouseImage">사진 변경 (선택)</label>
+          <input id="editHouseImage" type="file" accept="image/*" />
+          <div style="display: flex; align-items: center; gap: 10px; margin-top: 4px;">
+            <img id="editImagePreview" alt="수정 미리보기" style="display:none; width:84px; height:64px; object-fit:cover; border-radius:10px;" />
+            <button type="button" class="fav-btn" id="removeEditImageBtn" style="display:none;">사진 제거</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="editMemo">메모</label>
+          <textarea id="editMemo" rows="2"></textarea>
+        </div>
+        <div class="btn-row" style="margin-top: 4px;">
+          <button type="button" class="action-btn btn-dark" id="saveEditHouseBtn">수정 완료</button>
+          <button type="button" class="action-btn btn-soft" id="cancelEditHouseBtn">취소</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
     <header class="header-top">
       <div class="title-group">
@@ -732,11 +782,12 @@
 
     <div class="pill-row" id="pricePillRow">
       <button type="button" class="pill-btn active" data-price="all">전체</button>
+      <button type="button" class="pill-btn" data-price="4000-under">4000원 이하</button>
       <button type="button" class="pill-btn" data-price="4000">4천원대</button>
       <button type="button" class="pill-btn" data-price="5000">5천원대</button>
       <button type="button" class="pill-btn" data-price="6000">6천원대</button>
       <button type="button" class="pill-btn" data-price="7000">7천원대</button>
-      <button type="button" class="pill-btn" data-price="8000">8천원대</button>
+      <button type="button" class="pill-btn" data-price="8000-over">8000원 이상</button>
       <button type="button" class="pill-btn" data-price="fav">♥ 찜한 집</button>
     </div>
 
@@ -838,6 +889,8 @@
     let selectedPriceFilter = "all";
     let selectedThemeFilter = "all";
     let currentImageData = "";
+    let editingHouseId = null;
+    let editImageData = "";
 
     const openDrawerBtn = document.getElementById("openDrawerBtn");
     const closeDrawerBtn = document.getElementById("closeDrawerBtn");
@@ -882,6 +935,19 @@
     const inquiryModalTitle = document.getElementById("inquiryModalTitle");
     const closeInquiryBtn = document.getElementById("closeInquiryBtn");
     const copyKakaoLinkBtn = document.getElementById("copyKakaoLinkBtn");
+
+    const editModal = document.getElementById("editModal");
+    const closeEditBtn = document.getElementById("closeEditBtn");
+    const cancelEditHouseBtn = document.getElementById("cancelEditHouseBtn");
+    const saveEditHouseBtn = document.getElementById("saveEditHouseBtn");
+    const editHouseNameInput = document.getElementById("editHouseName");
+    const editHousePriceInput = document.getElementById("editHousePrice");
+    const editHouseThemeSelect = document.getElementById("editHouseTheme");
+    const editNicknameInput = document.getElementById("editNickname");
+    const editHouseImageInput = document.getElementById("editHouseImage");
+    const editImagePreview = document.getElementById("editImagePreview");
+    const removeEditImageBtn = document.getElementById("removeEditImageBtn");
+    const editMemoInput = document.getElementById("editMemo");
 
     function escapeHtml(text) {
       return String(text || "")
@@ -952,15 +1018,17 @@
       }
     }
 
-    function getPriceBand(price) {
+    function matchPriceFilter(price, filterKey) {
       const n = Number(price);
-      if (Number.isNaN(n)) return "";
-      if (n >= 8000 && n < 9000) return "8000";
-      if (n >= 7000 && n < 8000) return "7000";
-      if (n >= 6000 && n < 7000) return "6000";
-      if (n >= 5000 && n < 6000) return "5000";
-      if (n >= 4000 && n < 5000) return "4000";
-      return "";
+      if (Number.isNaN(n)) return false;
+      if (filterKey === "all") return true;
+      if (filterKey === "4000-under") return n <= 4000;
+      if (filterKey === "8000-over") return n >= 8000;
+      if (filterKey === "7000") return n >= 7000 && n < 8000;
+      if (filterKey === "6000") return n >= 6000 && n < 7000;
+      if (filterKey === "5000") return n >= 5000 && n < 6000;
+      if (filterKey === "4000") return n >= 4000 && n < 5000;
+      return false;
     }
 
     function openPhotoModal(houseId) {
@@ -1008,10 +1076,123 @@
       }
     });
 
+    function setEditPreview(dataUrl) {
+      editImageData = dataUrl || "";
+      if (editImageData) {
+        editImagePreview.src = editImageData;
+        editImagePreview.style.display = "block";
+        removeEditImageBtn.style.display = "inline-block";
+      } else {
+        editImagePreview.removeAttribute("src");
+        editImagePreview.style.display = "none";
+        removeEditImageBtn.style.display = "none";
+      }
+    }
+
+    function openEditModal(houseId) {
+      if (!isAdmin) {
+        alert("관리자 모드에서만 매물을 수정할 수 있어요.");
+        return;
+      }
+      const h = houses.find((item) => item.id === houseId);
+      if (!h) return;
+
+      editingHouseId = h.id;
+      editHouseNameInput.value = h.name || "";
+      editHousePriceInput.value = h.price ?? "";
+      editHouseThemeSelect.value = THEMES.includes(h.theme) ? h.theme : THEMES[0];
+      editNicknameInput.value = h.nickname || "";
+      editMemoInput.value = h.memo || "";
+      editHouseImageInput.value = "";
+      setEditPreview(h.image || "");
+
+      editModal.classList.add("open");
+      editHouseNameInput.focus();
+    }
+
+    function closeEditModal() {
+      editingHouseId = null;
+      editImageData = "";
+      editHouseImageInput.value = "";
+      editModal.classList.remove("open");
+    }
+
+    closeEditBtn.addEventListener("click", closeEditModal);
+    cancelEditHouseBtn.addEventListener("click", closeEditModal);
+    editModal.addEventListener("click", (e) => {
+      if (e.target === editModal) closeEditModal();
+    });
+
+    editHouseImageInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => setEditPreview(reader.result);
+      reader.readAsDataURL(file);
+    });
+
+    removeEditImageBtn.addEventListener("click", () => {
+      editHouseImageInput.value = "";
+      setEditPreview("");
+    });
+
+    saveEditHouseBtn.addEventListener("click", () => {
+      if (!isAdmin || !editingHouseId) return;
+
+      const name = editHouseNameInput.value.trim();
+      const rawPrice = editHousePriceInput.value.trim();
+      const price = rawPrice === "" ? NaN : Number(rawPrice);
+      const theme = editHouseThemeSelect.value || THEMES[0];
+      const nickname = editNicknameInput.value.trim();
+      const memo = editMemoInput.value.trim();
+
+      if (!name) {
+        alert("하우스 이름을 입력해 주세요!");
+        editHouseNameInput.focus();
+        return;
+      }
+      if (Number.isNaN(price) || price < 0) {
+        alert("가격을 숫자로 입력해 주세요!");
+        editHousePriceInput.focus();
+        return;
+      }
+      if (!nickname) {
+        alert("닉네임을 입력해 주세요!");
+        editNicknameInput.focus();
+        return;
+      }
+
+      const prevHouses = houses.slice();
+      houses = houses.map((h) =>
+        h.id === editingHouseId
+          ? {
+              ...h,
+              name,
+              price,
+              theme,
+              nickname,
+              memo,
+              image: editImageData
+            }
+          : h
+      );
+
+      if (!saveHouses()) {
+        houses = prevHouses;
+        return;
+      }
+
+      closeEditModal();
+      render();
+    });
+
     function initThemes() {
-      houseThemeSelect.innerHTML = THEMES.map(
+      const optionsHtml = THEMES.map(
         (t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`
       ).join("");
+
+      houseThemeSelect.innerHTML = optionsHtml;
+      editHouseThemeSelect.innerHTML = optionsHtml;
 
       themeSelectFilter.innerHTML =
         `<option value="all">테마 선택 ▾</option>` +
@@ -1292,7 +1473,7 @@
         if (selectedPriceFilter === "fav") {
           matchPrice = Boolean(h.favorite);
         } else if (selectedPriceFilter !== "all") {
-          matchPrice = getPriceBand(h.price) === selectedPriceFilter;
+          matchPrice = matchPriceFilter(h.price, selectedPriceFilter);
         }
 
         return matchSearch && matchTheme && matchPrice;
@@ -1326,8 +1507,9 @@
                 .join("")
             : `<div style="font-size:0.58rem; color:var(--text-sub);">리뷰 없음</div>`;
 
-          const deleteBtnHtml = isAdmin
-            ? `<div style="display:flex; justify-content:flex-end;">
+          const adminActionsHtml = isAdmin
+            ? `<div class="admin-card-actions">
+                 <button type="button" class="mini-card-btn btn-soft" onclick="openEditModal('${safeId}')">수정</button>
                  <button type="button" class="mini-card-btn btn-red" onclick="deleteHouse('${safeId}')">삭제</button>
                </div>`
             : "";
@@ -1376,7 +1558,7 @@
                   <div class="review-list">${reviewHtml}</div>
                 </div>
 
-                ${deleteBtnHtml}
+                ${adminActionsHtml}
               </div>
             </article>
           `;
