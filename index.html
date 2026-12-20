@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>입양하세요 집 판ㅁH소</title>
+  <title>입양하세요 집 판매소</title>
   <style>
     :root {
-      --sky-main: #e8f4fc;
-      --sky-dark: #3e8ed6;
-      --accent-mint: #7fd8be;
-      --accent-pink: #ff8fb1;
-      --accent-yellow: #ffe07d;
+      --bg-base: #f4ede2;
       --card-bg: #ffffff;
-      --text-main: #23384d;
-      --text-sub: #627d98;
-      --border: #d9e8f5;
-      --shadow: 0 8px 24px rgba(62, 142, 214, 0.12);
+      --chip-bg: #efe6d8;
+      --chip-border: #dfd2be;
+      --active-bg: #2c241e;
+      --active-text: #ffffff;
+      --text-main: #2c241e;
+      --text-sub: #74675c;
+      --accent-blue: #3e8ed6;
+      --accent-green: #1f7a5c;
+      --accent-red: #c92a5d;
+      --shadow: 0 8px 24px rgba(44, 36, 30, 0.08);
     }
 
     * {
@@ -26,144 +28,198 @@
 
     body {
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: linear-gradient(180deg, #dff0fb 0%, #f7fbff 48%, #fff8fb 100%);
+      background: var(--bg-base);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 18px 14px 52px;
+      padding: 20px 14px 56px;
       transition: background 0.25s ease;
     }
 
-    body.theme-크리스마스 { background: linear-gradient(180deg, #e3f5ec 0%, #fff8f8 55%, #eef7ff 100%); }
-    body.theme-모던 { background: linear-gradient(180deg, #edf2f7 0%, #f8fafc 55%, #e2e8f0 100%); }
-    body.theme-바닷속 { background: linear-gradient(180deg, #cceeff 0%, #e6f9ff 55%, #d6f0fa 100%); }
-    body.theme-아파트 { background: linear-gradient(180deg, #e8f0fe 0%, #f8faff 55%, #fff7ed 100%); }
-    body.theme-할로윈 { background: linear-gradient(180deg, #fff0db 0%, #fdf6ec 55%, #f3e8ff 100%); }
-    body.theme-다크 { background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 55%, #cbd5e1 100%); }
-    body.theme-그라인딩 { background: linear-gradient(180deg, #e6fcf5 0%, #f4fbf9 55%, #edf2ff 100%); }
-    body.theme-만화 { background: linear-gradient(180deg, #fff3bf 0%, #fffdf5 55%, #ffe8cc 100%); }
-    body.theme-핑크 { background: linear-gradient(180deg, #ffe3ec 0%, #fff7fa 55%, #fff0f6 100%); }
-    body.theme-큐트코어 { background: linear-gradient(180deg, #fff0f6 0%, #fff9fb 55%, #f3f0ff 100%); }
-    body.theme-섬 { background: linear-gradient(180deg, #d3f9d8 0%, #f4fce3 55%, #e3fafc 100%); }
-    body.theme-성 { background: linear-gradient(180deg, #f3d9fa 0%, #faf5ff 55%, #edf2ff 100%); }
-    body.theme-트윈코어 { background: linear-gradient(180deg, #e5dbff 0%, #f8f6ff 55%, #ffe3ec 100%); }
-    body.theme-고딕풍 { background: linear-gradient(180deg, #e9ecef 0%, #f8f9fa 55%, #f3d9fa 100%); }
-    body.theme-핑크-큐트코어 { background: linear-gradient(180deg, #ffdeeb 0%, #fff7fa 55%, #fff0f6 100%); }
-    body.theme-동물 { background: linear-gradient(180deg, #fff4e6 0%, #fffcf7 55%, #ebfbee 100%); }
-    body.theme-겨울 { background: linear-gradient(180deg, #e7f5ff 0%, #f8fcff 55%, #edf2ff 100%); }
-    body.theme-오두막 { background: linear-gradient(180deg, #fff4e6 0%, #faf6f0 55%, #f1f3f5 100%); }
-    body.theme-가을 { background: linear-gradient(180deg, #ffe8cc 0%, #fffaf2 55%, #fff4e6 100%); }
-    body.theme-자연 { background: linear-gradient(180deg, #ebfbee 0%, #f8fcf9 55%, #e3fafc 100%); }
-    body.theme-숲 { background: linear-gradient(180deg, #d8f5a2 0%, #f4fce3 55%, #e6fcf5 100%); }
-    body.theme-도시-거리 { background: linear-gradient(180deg, #dbe4ff 0%, #f8f9fa 55%, #e3fafc 100%); }
-    body.theme-프래피 { background: linear-gradient(180deg, #d0ebff 0%, #f7fbff 55%, #ffe3ec 100%); }
-    body.theme-캔디랜드 { background: linear-gradient(180deg, #ffdeeb 0%, #fff9db 55%, #e3fafc 100%); }
-    body.theme-사이버 { background: linear-gradient(180deg, #d0bfff 0%, #f3f0ff 55%, #c5f6fa 100%); }
-    body.theme-구조물 { background: linear-gradient(180deg, #e7f5ff 0%, #f8f9fa 55%, #e9ecef 100%); }
-    body.theme-일본 { background: linear-gradient(180deg, #ffe3ec 0%, #fffafa 55%, #e7f5ff 100%); }
-    body.theme-해변 { background: linear-gradient(180deg, #c5f6fa 0%, #f4fbfd 55%, #fff9db 100%); }
-    body.theme-빅토리안 { background: linear-gradient(180deg, #f8f0fc 0%, #fcf9fe 55%, #fff4e6 100%); }
+    body.theme-크리스마스 { background: linear-gradient(180deg, #e3f5ec 0%, #f4ede2 55%, #fff5f5 100%); }
+    body.theme-모던 { background: linear-gradient(180deg, #e8edf2 0%, #f4ede2 100%); }
+    body.theme-바닷속 { background: linear-gradient(180deg, #d7f2ff 0%, #f4ede2 100%); }
+    body.theme-아파트 { background: linear-gradient(180deg, #e7eefb 0%, #f4ede2 100%); }
+    body.theme-할로윈 { background: linear-gradient(180deg, #ffecd2 0%, #f4ede2 100%); }
+    body.theme-다크 { background: linear-gradient(180deg, #dfe4ea 0%, #f4ede2 100%); }
+    body.theme-그라인딩 { background: linear-gradient(180deg, #e3faf2 0%, #f4ede2 100%); }
+    body.theme-만화 { background: linear-gradient(180deg, #fff4cc 0%, #f4ede2 100%); }
+    body.theme-핑크 { background: linear-gradient(180deg, #ffe3ec 0%, #f4ede2 100%); }
+    body.theme-큐트코어 { background: linear-gradient(180deg, #fff0f6 0%, #f4ede2 100%); }
+    body.theme-섬 { background: linear-gradient(180deg, #d8f8e1 0%, #f4ede2 100%); }
+    body.theme-성 { background: linear-gradient(180deg, #f3e2fc 0%, #f4ede2 100%); }
+    body.theme-트윈코어 { background: linear-gradient(180deg, #e7e1ff 0%, #f4ede2 100%); }
+    body.theme-고딕풍 { background: linear-gradient(180deg, #e6e3ec 0%, #f4ede2 100%); }
+    body.theme-핑크-큐트코어 { background: linear-gradient(180deg, #ffdeeb 0%, #f4ede2 100%); }
+    body.theme-동물 { background: linear-gradient(180deg, #fff2dc 0%, #f4ede2 100%); }
+    body.theme-겨울 { background: linear-gradient(180deg, #e3f3ff 0%, #f4ede2 100%); }
+    body.theme-오두막 { background: linear-gradient(180deg, #f6ead9 0%, #f4ede2 100%); }
+    body.theme-가을 { background: linear-gradient(180deg, #ffe5c2 0%, #f4ede2 100%); }
+    body.theme-자연 { background: linear-gradient(180deg, #e6f7ea 0%, #f4ede2 100%); }
+    body.theme-숲 { background: linear-gradient(180deg, #d9f2b4 0%, #f4ede2 100%); }
+    body.theme-도시-거리 { background: linear-gradient(180deg, #dee7ff 0%, #f4ede2 100%); }
+    body.theme-프래피 { background: linear-gradient(180deg, #d8ecff 0%, #f4ede2 100%); }
+    body.theme-캔디랜드 { background: linear-gradient(180deg, #ffe0f0 0%, #f4ede2 100%); }
+    body.theme-사이버 { background: linear-gradient(180deg, #dcd5ff 0%, #f4ede2 100%); }
+    body.theme-구조물 { background: linear-gradient(180deg, #e3edf5 0%, #f4ede2 100%); }
+    body.theme-일본 { background: linear-gradient(180deg, #ffe6ee 0%, #f4ede2 100%); }
+    body.theme-해변 { background: linear-gradient(180deg, #d2f6fa 0%, #f4ede2 100%); }
+    body.theme-빅토리안 { background: linear-gradient(180deg, #f6ebf9 0%, #f4ede2 100%); }
 
     .container {
-      max-width: 1020px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
-    .topbar {
-      background: var(--card-bg);
-      border: 2px solid var(--border);
-      border-radius: 22px;
-      padding: 14px 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .topbar-left {
+    .title-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .menu-btn {
       width: 44px;
       height: 44px;
-      border-radius: 14px;
-      background: var(--sky-main);
+      border-radius: 999px;
+      border: 1.5px solid var(--chip-border);
+      background: var(--card-bg);
       color: var(--text-main);
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid #c5e1f7;
       cursor: pointer;
-    }
-
-    .house-mini {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: #f4faff;
-      border: 1.5px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
     }
 
-    .brand-title {
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: var(--text-main);
+    .shop-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
     }
 
-    .topbar-right {
+    .status-row {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .pill {
-      font-size: 0.78rem;
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--sky-main);
-      color: var(--sky-dark);
+      background: var(--chip-bg);
+      color: var(--text-main);
     }
 
-    .theme-pill {
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: #ffe8f0;
-      color: #b52b5b;
-    }
-
-    .admin-pill {
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: #fff3bf;
-      color: #8a5a00;
-    }
-
-    .admin-pill.active {
+    .badge.admin-on {
       background: #d3f9d8;
       color: #1b6b2b;
     }
 
+    .summary-heading {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .summary-sub {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--chip-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--active-bg);
+      color: var(--active-text);
+      border-color: var(--active-bg);
+    }
+
+    /* 동그라미 테마 칩 */
+    .theme-circle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .theme-circle {
+      min-width: 56px;
+      height: 56px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--chip-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.15;
+      transition: all 0.15s ease;
+    }
+
+    .theme-circle.active {
+      background: var(--active-bg);
+      color: var(--active-text);
+      border-color: var(--active-bg);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1.5px solid var(--chip-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--text-main);
+    }
+
+    /* 사이드 메뉴 */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 36, 54, 0.35);
+      background: rgba(24, 19, 15, 0.38);
       display: none;
       z-index: 40;
     }
@@ -176,18 +232,17 @@
       position: fixed;
       top: 0;
       left: -300px;
-      width: 285px;
+      width: 280px;
       max-width: 85vw;
       height: 100%;
-      background: #ffffff;
-      border-right: 2px solid var(--border);
-      box-shadow: 8px 0 28px rgba(35, 56, 77, 0.16);
+      background: var(--card-bg);
+      border-right: 1.5px solid var(--chip-border);
       padding: 20px 16px;
       z-index: 50;
       transition: left 0.2s ease;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       overflow-y: auto;
     }
 
@@ -200,76 +255,71 @@
       align-items: center;
       justify-content: space-between;
       padding-bottom: 10px;
-      border-bottom: 1.5px solid var(--border);
+      border-bottom: 1.5px solid #efe7da;
     }
 
-    .drawer-head strong {
-      font-size: 1.05rem;
-    }
-
-    .close-btn {
-      background: #f1f6fb;
-      color: var(--text-main);
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-    }
-
-    .drawer-item-btn {
+    .drawer-btn {
       width: 100%;
       text-align: left;
       padding: 12px 14px;
       border-radius: 14px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      border: 1.5px solid var(--border);
-      background: #f8fcff;
+      border: 1.5px solid var(--chip-border);
+      background: #faf6f0;
       color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .drawer-item-btn.primary {
-      background: var(--sky-dark);
-      color: #fff;
-      border-color: var(--sky-dark);
+    .drawer-btn.primary {
+      background: var(--active-bg);
+      color: var(--active-text);
+      border-color: var(--active-bg);
     }
 
     .pin-box {
-      background: #f7fbff;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
+      background: #faf6f0;
+      border: 1.5px solid var(--chip-border);
+      border-radius: 14px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .panel {
+    .pin-box label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .pin-box input, .form-panel input, .form-panel select, .form-panel textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--chip-border);
+      background: #ffffff;
+      font-size: 0.92rem;
+    }
+
+    .form-panel {
       background: var(--card-bg);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--chip-border);
       border-radius: 22px;
       padding: 20px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .panel h2 {
-      font-size: 1.1rem;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+      margin-top: 12px;
     }
 
     .field {
@@ -282,155 +332,71 @@
       grid-column: 1 / -1;
     }
 
-    label {
-      font-size: 0.86rem;
+    .field label {
+      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--text-main);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      border: 1.5px solid #cfe3f4;
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      color: var(--text-main);
-      background: #fcfefe;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--sky-dark);
-      box-shadow: 0 0 0 3px rgba(62, 142, 214, 0.14);
-    }
-
-    textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
-
-    .preview-box {
-      margin-top: 6px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .preview-thumb {
-      width: 84px;
-      height: 64px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1.5px solid var(--border);
-      background: var(--sky-main);
-      display: none;
     }
 
     .btn-row {
-      margin-top: 14px;
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      margin-top: 14px;
     }
 
-    button {
-      border: none;
-      border-radius: 14px;
+    .action-btn {
       padding: 10px 15px;
+      border-radius: 12px;
+      border: none;
       font-size: 0.9rem;
       font-weight: 700;
-      font-family: inherit;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    button:active {
-      transform: scale(0.98);
+    .btn-dark {
+      background: var(--active-bg);
+      color: #ffffff;
     }
 
-    .btn-primary {
-      background: var(--sky-dark);
-      color: #fff;
-    }
-
-    .btn-buy {
-      background: #1f7a5c;
+    .btn-green {
+      background: var(--accent-green);
       color: #ffffff;
     }
 
     .btn-soft {
-      background: var(--sky-main);
-      color: var(--sky-dark);
+      background: var(--chip-bg);
+      color: var(--text-main);
     }
 
-    .btn-danger {
-      background: #ffe5ec;
-      color: #c92a5d;
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr auto;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .tier-section {
-      background: var(--card-bg);
-      border: 2px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .tier-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1.5px solid #eef5fc;
-    }
-
-    .tier-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .btn-red {
+      background: #ffe3ea;
+      color: var(--accent-red);
     }
 
     .house-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
     }
 
     .house-card {
-      background: #ffffff;
-      border: 2px solid var(--border);
-      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--chip-border);
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 6px 18px rgba(35, 56, 77, 0.06);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
     }
 
     .house-img {
-      width: 100%;
-      height: 150px;
-      background: linear-gradient(135deg, #e8f4fc, #fff2f7);
+      height: 155px;
+      background: #efe6d8;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-weight: 800;
       color: var(--text-sub);
-      font-size: 0.9rem;
-      font-weight: 700;
     }
 
     .house-img img {
@@ -440,7 +406,7 @@
     }
 
     .house-body {
-      padding: 14px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -454,147 +420,210 @@
       gap: 8px;
     }
 
-    .house-title {
-      font-size: 1.03rem;
+    .house-name {
+      font-size: 1.06rem;
       font-weight: 800;
     }
 
     .fav-btn {
-      background: #fff6d6;
-      color: #9a6b00;
-      padding: 6px 10px;
-      border-radius: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--chip-border);
+      background: #faf6f0;
+      color: var(--text-main);
       font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
       flex-shrink: 0;
     }
 
     .fav-btn.active {
-      background: var(--accent-yellow);
-      color: #5c3d00;
+      background: #ffe3ec;
+      border-color: #ffb3cb;
+      color: #a61e4d;
     }
 
-    .price-tag {
-      font-size: 0.98rem;
+    .price-text {
+      font-size: 1rem;
       font-weight: 800;
-      color: var(--sky-dark);
+      color: var(--accent-blue);
     }
 
-    .meta-row {
+    .tags-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-    }
-
-    .nick-tag {
-      font-size: 0.83rem;
-      color: var(--text-sub);
-      font-weight: 600;
-    }
-
-    .card-theme-badge {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 3px 8px;
+    }
+
+    .tag-chip {
+      padding: 4px 9px;
       border-radius: 999px;
-      background: #f1f6fb;
+      background: #f5efe6;
       color: var(--text-main);
     }
 
-    .memo-text {
-      font-size: 0.88rem;
-      color: var(--text-main);
-      background: #f7fbff;
+    .memo-box {
+      background: #faf6f0;
       border-radius: 12px;
-      padding: 9px 10px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
       line-height: 1.45;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .sub-box {
+    .cta-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-top: 4px;
-      padding: 10px;
+    }
+
+    .review-box {
+      background: #fcfaf6;
+      border: 1.5px solid #ede3d5;
       border-radius: 14px;
-      border: 1.5px solid #e3eff9;
-      background: #fbfdff;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
 
-    .sub-box-title {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
     .mini-input, .mini-select {
       padding: 7px 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--chip-border);
+      background: #ffffff;
       font-size: 0.84rem;
-      border-radius: 10px;
     }
 
-    .mini-btn {
-      padding: 7px 11px;
-      font-size: 0.8rem;
-      border-radius: 10px;
-    }
-
-    .entry-list {
+    .review-list {
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
 
-    .entry-item {
+    .review-item {
       background: #ffffff;
-      border: 1px solid #e6f0f8;
+      border: 1px solid #ede3d5;
       border-radius: 10px;
       padding: 6px 8px;
       font-size: 0.8rem;
       line-height: 1.35;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
       gap: 6px;
     }
 
-    .entry-del {
-      background: #ffe5ec;
-      color: #c92a5d;
-      padding: 2px 6px;
-      font-size: 0.72rem;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-
-    .card-actions {
-      margin-top: auto;
-      padding-top: 6px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .empty-tier {
+    .empty-box {
+      background: var(--card-bg);
+      border: 1.5px dashed var(--chip-border);
+      border-radius: 20px;
+      padding: 36px 16px;
       text-align: center;
-      padding: 20px 12px;
       color: var(--text-sub);
-      font-size: 0.9rem;
-      background: #fafdff;
-      border: 1.5px dashed #dcebf7;
-      border-radius: 16px;
+      font-size: 0.95rem;
     }
 
-    @media (max-width: 760px) {
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* 구매 / 문의 채팅 창 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 19, 15, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      max-height: 86vh;
+      background: #ffffff;
+      border: 1.5px solid var(--chip-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 40px rgba(24, 19, 15, 0.2);
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      background: #faf6f0;
+      border-bottom: 1.5px solid #ede3d5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .chat-box {
+      min-height: 150px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 14px;
+      background: #faf6f0;
+      border: 1px solid #ede3d5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-msg {
+      background: #ffffff;
+      border: 1px solid #e6dccb;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .chat-meta {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .chat-form {
+      padding: 12px 18px 16px;
+      border-top: 1.5px solid #ede3d5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
       .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .toolbar {
         grid-template-columns: 1fr;
       }
     }
@@ -606,121 +635,143 @@
   <aside class="drawer" id="sideDrawer" aria-label="메뉴">
     <div class="drawer-head">
       <strong>🏠 메뉴</strong>
-      <button type="button" class="close-btn" id="closeDrawerBtn">닫기</button>
+      <button type="button" class="fav-btn" id="closeDrawerBtn">닫기</button>
     </div>
 
-    <button
-      type="button"
-      class="drawer-item-btn primary"
-      id="openUploadBtn"
-      style="display: none;"
-    >
-      🏠 집 매물 올리기
+    <button type="button" class="drawer-btn primary" id="openUploadBtn" style="display: none;">
+      + 집 매물 올리기
+    </button>
+
+    <button type="button" class="drawer-btn" id="menuReviewBtn">
+      💬 리뷰
+    </button>
+
+    <button type="button" class="drawer-btn" id="menuInquiryBtn">
+      🛒 구매 / 문의
     </button>
 
     <div class="pin-box">
-      <label for="adminPinInput">관리자 PIN 입력</label>
+      <label for="adminPinInput">관리자 PIN</label>
       <input id="adminPinInput" type="password" placeholder="PIN 번호 입력" />
-      <button type="button" class="drawer-item-btn" id="toggleAdminBtn">
+      <button type="button" class="drawer-btn" id="toggleAdminBtn">
         🔐 관리자 권한 켜기
       </button>
     </div>
 
-    <button
-      type="button"
-      class="btn-danger drawer-item-btn"
-      id="clearAllBtn"
-      style="display: none; text-align: center;"
-    >
+    <button type="button" class="drawer-btn" id="clearAllBtn" style="display: none; color: var(--accent-red);">
       🗑️ 전체 매물 비우기
     </button>
   </aside>
 
-  <div class="container">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="메뉴 열기">≡</button>
-        <div class="house-mini" aria-hidden="true">🏠</div>
-        <h1 class="brand-title">입양하세요 집 판매소</h1>
+  <!-- 구매 / 문의 채팅 창 -->
+  <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>🛒 구매 / 문의</strong>
+        <button type="button" class="fav-btn" id="closeInquiryBtn">닫기</button>
       </div>
-      <div class="topbar-right">
-        <span class="theme-pill" id="activeThemeBadge">테마: 전체</span>
-        <span class="pill" id="countBadge">총 0채</span>
-        <span class="admin-pill" id="adminStatusBadge">일반 모드</span>
+      <div class="modal-body">
+        <div class="field">
+          <label for="inquiryHouseSelect">매물 선택</label>
+          <select id="inquiryHouseSelect" class="mini-select"></select>
+        </div>
+        <div class="chat-box" id="inquiryChatBox"></div>
+      </div>
+      <form class="chat-form" id="inquiryForm">
+        <input id="inquiryNickInput" class="mini-input" type="text" placeholder="내 닉네임 (예: 구매자)" />
+        <div style="display: flex; gap: 8px;">
+          <input id="inquiryTextInput" class="mini-input" type="text" placeholder="구매 / 문의 메시지 입력..." required />
+          <button type="submit" class="action-btn btn-green">보내기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="header-top">
+      <div class="title-group">
+        <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="메뉴 열기">≡</button>
+        <h1 class="shop-title">입양하세요 집 판매소</h1>
+      </div>
+      <div class="status-row">
+        <span class="badge" id="themeBadge">테마: 전체</span>
+        <span class="badge" id="adminBadge">일반 모드</span>
       </div>
     </header>
 
-    <section class="panel" id="uploadPanel" style="display: none;">
-      <h2>
-        <span>🏠 집 매물 올리기 (관리자 전용)</span>
-        <button type="button" class="close-btn" id="closeUploadBtn">접기</button>
-      </h2>
+    <h2 class="summary-heading" id="totalHeading">전체 하우스 0</h2>
+    <p class="summary-sub">마음에 드는 테마 하우스를 찾아보세요.</p>
+
+    <!-- 가격대 및 찜한 집 알약 버튼 -->
+    <div class="pill-row" id="pricePillRow">
+      <button type="button" class="pill-btn active" data-price="all">전체</button>
+      <button type="button" class="pill-btn" data-price="4000">4천원대</button>
+      <button type="button" class="pill-btn" data-price="5000">5천원대</button>
+      <button type="button" class="pill-btn" data-price="6000">6천원대</button>
+      <button type="button" class="pill-btn" data-price="7000">7천원대</button>
+      <button type="button" class="pill-btn" data-price="8000">8천원대</button>
+      <button type="button" class="pill-btn" data-price="fav">♥ 찜한 집</button>
+    </div>
+
+    <!-- 동그라미 테마 버튼 -->
+    <div class="theme-circle-row" id="themeCircleRow"></div>
+
+    <input id="searchInput" class="search-box" type="search" placeholder="하우스 이름 / 닉네임 검색" />
+
+    <!-- 관리자 전용 집 매물 올리기 폼 -->
+    <section class="form-panel" id="uploadPanel" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <strong>🏠 집 매물 올리기 (관리자 전용)</strong>
+        <button type="button" class="fav-btn" id="closeUploadBtn">접기</button>
+      </div>
       <form id="houseForm">
         <div class="form-grid">
           <div class="field">
-            <label for="houseName">집 이름 *</label>
-            <input id="houseName" type="text" placeholder="예: 핑크 하트 저택" required />
+            <label for="houseName">하우스 이름 *</label>
+            <input id="houseName" type="text" placeholder="예: 눈꽃 크리스마스 하우스" required />
           </div>
           <div class="field">
-            <label for="housePrice">가격 (숫자 입력 — 예: 8000, 7500, 6200, 5400, 4800) *</label>
-            <input id="housePrice" type="number" min="0" step="any" placeholder="예: 7500" required />
+            <label for="housePrice">가격 (숫자 입력) *</label>
+            <input id="housePrice" type="number" min="0" step="any" placeholder="예: 6500" required />
           </div>
           <div class="field">
             <label for="houseTheme">테마 선택 *</label>
             <select id="houseTheme" required></select>
           </div>
           <div class="field">
-            <label for="priceTierOverride">가격대 구역 선택</label>
-            <select id="priceTierOverride">
-              <option value="auto">가격에 맞춰 자동 배치</option>
-              <option value="8000">8000원대</option>
-              <option value="7000">7000원대</option>
-              <option value="6000">6000원대</option>
-              <option value="5000">5000원대</option>
-              <option value="4000">4000원대</option>
-            </select>
-          </div>
-          <div class="field full">
             <label for="nickname">닉네임 *</label>
-            <input id="nickname" type="text" placeholder="예: 집주인" required />
+            <input id="nickname" type="text" placeholder="예: 판매자" required />
           </div>
           <div class="field full">
-            <label for="houseImage">집 사진 (선택)</label>
+            <label for="houseImage">사진 (선택)</label>
             <input id="houseImage" type="file" accept="image/*" />
-            <div class="preview-box">
-              <img id="imagePreview" class="preview-thumb" alt="미리보기" />
-              <button type="button" class="btn-soft" id="clearImageBtn" style="display:none; padding: 7px 12px; font-size: 0.82rem;">사진 지우기</button>
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 4px;">
+              <img id="imagePreview" alt="미리보기" style="display:none; width:84px; height:64px; object-fit:cover; border-radius:10px;" />
+              <button type="button" class="fav-btn" id="clearImageBtn" style="display:none;">사진 지우기</button>
             </div>
           </div>
           <div class="field full">
-            <label for="memo">메모 / 설명</label>
-            <textarea id="memo" placeholder="집 특징이나 거래 메모를 적어 주세요."></textarea>
+            <label for="memo">메모</label>
+            <textarea id="memo" rows="2" placeholder="하우스 설명이나 메모를 적어 주세요."></textarea>
           </div>
         </div>
         <div class="btn-row">
-          <button type="submit" class="btn-primary">매물 올리기</button>
-          <button type="reset" class="btn-soft" id="resetBtn">입력 초기화</button>
+          <button type="submit" class="action-btn btn-dark">매물 등록</button>
+          <button type="reset" class="action-btn btn-soft" id="resetBtn">초기화</button>
         </div>
       </form>
     </section>
 
-    <section class="panel" style="padding: 16px 20px;">
-      <div class="toolbar" style="margin-bottom: 0;">
-        <input id="searchInput" type="search" placeholder="집 이름, 닉네임, 메모 검색..." />
-        <select id="themeFilter"></select>
-        <select id="favFilter">
-          <option value="all">전체 보기</option>
-          <option value="favOnly">즐겨찾기만 보기</option>
-        </select>
-        <button type="button" class="btn-soft" id="clearFiltersBtn">초기화</button>
-      </div>
-    </section>
+    <main id="houseGrid" class="house-grid"></main>
 
-    <main id="tiersContainer"></main>
+    <p class="footer-note">
+      사진과 정보는 관리자 모드에서 추가하거나 삭제할 수 있어요.<br />
+      등록한 내용과 리뷰·문의 기록은 현재 사용 중인 브라우저에 자동 저장됩니다.
+    </p>
   </div>
 
   <script>
-    const STORAGE_KEY = "adopt_house_market_tiers_v1";
+    const STORAGE_KEY = "adopt_house_market_circle_v1";
     const ADMIN_PIN = "5850";
 
     const THEMES = [
@@ -755,17 +806,12 @@
       "빅토리안"
     ];
 
-    const PRICE_TIERS = [
-      { key: "8000", label: "8000원대" },
-      { key: "7000", label: "7000원대" },
-      { key: "6000", label: "6000원대" },
-      { key: "5000", label: "5000원대" },
-      { key: "4000", label: "4000원대" }
-    ];
-
     let houses = loadHouses();
+    let selectedPriceFilter = "all";
+    let selectedThemeFilter = "all";
     let currentImageData = "";
     let isAdmin = false;
+    let activeInquiryHouseId = null;
 
     const openDrawerBtn = document.getElementById("openDrawerBtn");
     const closeDrawerBtn = document.getElementById("closeDrawerBtn");
@@ -775,94 +821,53 @@
     const openUploadBtn = document.getElementById("openUploadBtn");
     const closeUploadBtn = document.getElementById("closeUploadBtn");
     const uploadPanel = document.getElementById("uploadPanel");
+    const menuReviewBtn = document.getElementById("menuReviewBtn");
+    const menuInquiryBtn = document.getElementById("menuInquiryBtn");
 
     const adminPinInput = document.getElementById("adminPinInput");
     const toggleAdminBtn = document.getElementById("toggleAdminBtn");
-    const adminStatusBadge = document.getElementById("adminStatusBadge");
-    const activeThemeBadge = document.getElementById("activeThemeBadge");
+    const adminBadge = document.getElementById("adminBadge");
     const clearAllBtn = document.getElementById("clearAllBtn");
+    const themeBadge = document.getElementById("themeBadge");
+
+    const pricePillRow = document.getElementById("pricePillRow");
+    const themeCircleRow = document.getElementById("themeCircleRow");
+    const searchInput = document.getElementById("searchInput");
+    const totalHeading = document.getElementById("totalHeading");
+    const houseGrid = document.getElementById("houseGrid");
 
     const houseForm = document.getElementById("houseForm");
     const houseNameInput = document.getElementById("houseName");
     const housePriceInput = document.getElementById("housePrice");
     const houseThemeSelect = document.getElementById("houseTheme");
-    const priceTierOverride = document.getElementById("priceTierOverride");
     const nicknameInput = document.getElementById("nickname");
     const houseImageInput = document.getElementById("houseImage");
-    const memoInput = document.getElementById("memo");
     const imagePreview = document.getElementById("imagePreview");
     const clearImageBtn = document.getElementById("clearImageBtn");
     const resetBtn = document.getElementById("resetBtn");
 
-    const searchInput = document.getElementById("searchInput");
-    const themeFilter = document.getElementById("themeFilter");
-    const favFilter = document.getElementById("favFilter");
-    const clearFiltersBtn = document.getElementById("clearFiltersBtn");
-    const tiersContainer = document.getElementById("tiersContainer");
-    const countBadge = document.getElementById("countBadge");
+    const inquiryModal = document.getElementById("inquiryModal");
+    const closeInquiryBtn = document.getElementById("closeInquiryBtn");
+    const inquiryHouseSelect = document.getElementById("inquiryHouseSelect");
+    const inquiryChatBox = document.getElementById("inquiryChatBox");
+    const inquiryForm = document.getElementById("inquiryForm");
+    const inquiryNickInput = document.getElementById("inquiryNickInput");
+    const inquiryTextInput = document.getElementById("inquiryTextInput");
 
-    function initThemeSelects() {
-      houseThemeSelect.innerHTML = THEMES.map(
-        (t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`
-      ).join("");
-
-      themeFilter.innerHTML =
-        `<option value="all">테마 전체</option>` +
-        THEMES.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
-    }
-
-    function applyThemeBackground(themeName) {
-      document.body.className = "";
-      if (!themeName || themeName === "all") {
-        activeThemeBadge.textContent = "테마: 전체";
-        return;
-      }
-      const slug = themeName.replace(/[^가-힣a-zA-Z0-9]+/g, "-");
-      document.body.classList.add(`theme-${slug}`);
-      activeThemeBadge.textContent = `테마: ${themeName}`;
-    }
-
-    function setDrawer(open) {
-      sideDrawer.classList.toggle("open", open);
-      drawerBackdrop.classList.toggle("open", open);
-    }
-
-    openDrawerBtn.addEventListener("click", () => setDrawer(true));
-    closeDrawerBtn.addEventListener("click", () => setDrawer(false));
-    drawerBackdrop.addEventListener("click", () => setDrawer(false));
-
-    openUploadBtn.addEventListener("click", () => {
-      if (!isAdmin) {
-        alert("관리자 권한을 켠 상태에서만 매물을 올릴 수 있어요!");
-        return;
-      }
-      uploadPanel.style.display = "block";
-      setDrawer(false);
-      uploadPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-      houseNameInput.focus();
-    });
-
-    closeUploadBtn.addEventListener("click", () => {
-      uploadPanel.style.display = "none";
-    });
-
-    function detectTier(price, override) {
-      if (override && override !== "auto" && PRICE_TIERS.some((t) => t.key === override)) {
-        return override;
-      }
-      const num = Number(price);
-      if (num >= 8000) return "8000";
-      if (num >= 7000) return "7000";
-      if (num >= 6000) return "6000";
-      if (num >= 5000) return "5000";
-      return "4000";
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function normalizeHouse(item) {
       return {
         ...item,
-        purchases: Array.isArray(item.purchases) ? item.purchases : [],
-        reviews: Array.isArray(item.reviews) ? item.reviews : []
+        reviews: Array.isArray(item.reviews) ? item.reviews : [],
+        inquiries: Array.isArray(item.inquiries) ? item.inquiries : []
       };
     }
 
@@ -881,20 +886,99 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(houses));
       } catch (e) {
-        alert("저장 공간이 부족하거나 이미지 용량이 커서 저장에 실패했어요. 더 작은 사진을 사용해 보세요!");
+        alert("저장 공간이 부족해요. 더 작은 사진을 사용해 보세요!");
       }
     }
 
+    function getPriceBand(price) {
+      const n = Number(price);
+      if (n >= 8000) return "8000";
+      if (n >= 7000) return "7000";
+      if (n >= 6000) return "6000";
+      if (n >= 5000) return "5000";
+      return "4000";
+    }
+
+    function initThemes() {
+      houseThemeSelect.innerHTML = THEMES.map(
+        (t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`
+      ).join("");
+
+      const buttonsHtml =
+        `<button type="button" class="theme-circle ${selectedThemeFilter === "all" ? "active" : ""}" data-theme="all">테마<br/>전체</button>` +
+        THEMES.map(
+          (t) =>
+            `<button type="button" class="theme-circle ${selectedThemeFilter === t ? "active" : ""}" data-theme="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+        ).join("");
+
+      themeCircleRow.innerHTML = buttonsHtml;
+
+      themeCircleRow.querySelectorAll(".theme-circle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedThemeFilter = btn.dataset.theme;
+          initThemes();
+          render();
+        });
+      });
+    }
+
+    function applyThemeStyle(themeName) {
+      document.body.className = "";
+      if (!themeName || themeName === "all") {
+        themeBadge.textContent = "테마: 전체";
+        return;
+      }
+      const slug = themeName.replace(/[^가-힣a-zA-Z0-9]+/g, "-");
+      document.body.classList.add(`theme-${slug}`);
+      themeBadge.textContent = `테마: ${themeName}`;
+    }
+
+    function setDrawer(open) {
+      sideDrawer.classList.toggle("open", open);
+      drawerBackdrop.classList.toggle("open", open);
+    }
+
+    openDrawerBtn.addEventListener("click", () => setDrawer(true));
+    closeDrawerBtn.addEventListener("click", () => setDrawer(false));
+    drawerBackdrop.addEventListener("click", () => setDrawer(false));
+
+    openUploadBtn.addEventListener("click", () => {
+      if (!isAdmin) return;
+      uploadPanel.style.display = "block";
+      setDrawer(false);
+      houseNameInput.focus();
+    });
+
+    closeUploadBtn.addEventListener("click", () => {
+      uploadPanel.style.display = "none";
+    });
+
+    menuReviewBtn.addEventListener("click", () => {
+      setDrawer(false);
+      const firstInput = document.querySelector("[id^='rev-nick-']");
+      if (firstInput) {
+        firstInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        firstInput.focus();
+      } else {
+        alert("리뷰를 남길 집 매물이 아직 없어요.");
+      }
+    });
+
+    menuInquiryBtn.addEventListener("click", () => {
+      setDrawer(false);
+      openInquiryModal(activeInquiryHouseId || (houses[0] && houses[0].id) || null);
+    });
+
     function updateAdminUI() {
       if (isAdmin) {
-        adminStatusBadge.textContent = "관리자 모드 ON";
-        adminStatusBadge.classList.add("active");
+        adminBadge.textContent = "관리자 모드 ON";
+        adminBadge.classList.add("admin-on");
         toggleAdminBtn.textContent = "🔓 관리자 권한 끄기";
         openUploadBtn.style.display = "block";
         clearAllBtn.style.display = "block";
       } else {
-        adminStatusBadge.textContent = "일반 모드";
-        adminStatusBadge.classList.remove("active");
+        adminBadge.textContent = "일반 모드";
+        adminBadge.classList.remove("admin-on");
         toggleAdminBtn.textContent = "🔐 관리자 권한 켜기";
         openUploadBtn.style.display = "none";
         clearAllBtn.style.display = "none";
@@ -911,7 +995,6 @@
         setDrawer(false);
         return;
       }
-
       if (adminPinInput.value.trim() === ADMIN_PIN) {
         isAdmin = true;
         adminPinInput.value = "";
@@ -924,7 +1007,7 @@
 
     clearAllBtn.addEventListener("click", () => {
       if (!isAdmin) return;
-      if (confirm("등록된 집 매물을 모두 비울까요?")) {
+      if (confirm("등록된 하우스 매물을 모두 비울까요?")) {
         houses = [];
         saveHouses();
         render();
@@ -932,7 +1015,16 @@
       }
     });
 
-    function createEntry(dataUrl) {
+    pricePillRow.querySelectorAll(".pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedPriceFilter = btn.dataset.price;
+        pricePillRow.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+    });
+
+    function setPreview(dataUrl) {
       currentImageData = dataUrl || "";
       if (currentImageData) {
         imagePreview.src = currentImageData;
@@ -948,24 +1040,21 @@
     houseImageInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) {
-        createEntry("");
+        setPreview("");
         return;
       }
       const reader = new FileReader();
-      reader.onload = () => {
-        createEntry(reader.result);
-      };
+      reader.onload = () => setPreview(reader.result);
       reader.readAsDataURL(file);
     });
 
     clearImageBtn.addEventListener("click", () => {
       houseImageInput.value = "";
-      createEntry("");
+      setPreview("");
     });
 
     resetBtn.addEventListener("click", () => {
-      createEntry("");
-      priceTierOverride.value = "auto";
+      setPreview("");
       houseThemeSelect.selectedIndex = 0;
     });
 
@@ -981,98 +1070,52 @@
       const theme = houseThemeSelect.value;
       const nickname = nicknameInput.value.trim();
       const memo = memoInput.value.trim();
-      const tier = detectTier(price, priceTierOverride.value);
 
       if (!name || Number.isNaN(price) || price < 0 || !nickname || !theme) {
-        alert("집 이름, 가격, 테마, 닉네임을 올바르게 입력해 주세요!");
+        alert("하우스 이름, 가격, 테마, 닉네임을 입력해 주세요!");
         return;
       }
 
-      const newHouse = {
+      houses.unshift({
         id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 6),
         name,
         price,
         theme,
-        tier,
         nickname,
         memo,
         image: currentImageData,
         favorite: false,
-        purchases: [],
-        reviews: []
-      };
+        reviews: [],
+        inquiries: []
+      });
 
-      houses.unshift(newHouse);
       saveHouses();
       render();
-
       houseForm.reset();
-      priceTierOverride.value = "auto";
       houseThemeSelect.selectedIndex = 0;
-      createEntry("");
+      setPreview("");
       uploadPanel.style.display = "none";
     });
 
     function toggleFavorite(id) {
-      houses = houses.map((item) =>
-        item.id === id ? { ...item, favorite: !item.favorite } : item
-      );
+      houses = houses.map((h) => (h.id === id ? { ...h, favorite: !h.favorite } : h));
       saveHouses();
       render();
     }
 
     function deleteHouse(id) {
-      if (!isAdmin) {
-        alert("관리자 권한을 켠 상태에서만 삭제할 수 있어요!");
-        return;
-      }
-      houses = houses.filter((item) => item.id !== id);
-      saveHouses();
-      render();
-    }
-
-    function addPurchase(houseId) {
-      const nickEl = document.getElementById(`buy-nick-${houseId}`);
-      const noteEl = document.getElementById(`buy-note-${houseId}`);
-      const buyer = nickEl ? nickEl.value.trim() : "";
-      const note = noteEl ? noteEl.value.trim() : "";
-
-      if (!buyer) {
-        alert("구매/입양 신청할 닉네임을 입력해 주세요!");
-        return;
-      }
-
-      houses = houses.map((h) => {
-        if (h.id !== houseId) return h;
-        const list = Array.isArray(h.purchases) ? h.purchases : [];
-        return {
-          ...h,
-          purchases: [
-            {
-              id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 5),
-              buyer,
-              note
-            },
-            ...list
-          ]
-        };
-      });
-
-      saveHouses();
-      render();
-    }
-
-    function deletePurchase(houseId, purchaseId) {
       if (!isAdmin) return;
-      houses = houses.map((h) => {
-        if (h.id !== houseId) return h;
-        return {
-          ...h,
-          purchases: (h.purchases || []).filter((p) => p.id !== purchaseId)
-        };
-      });
+      houses = houses.filter((h) => h.id !== id);
       saveHouses();
       render();
+    }
+
+    function focusReview(houseId) {
+      const el = document.getElementById(`rev-nick-${houseId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.focus();
+      }
     }
 
     function addReview(houseId) {
@@ -1085,13 +1128,12 @@
       const comment = textEl ? textEl.value.trim() : "";
 
       if (!author || !comment) {
-        alert("닉네임과 리뷰 내용을 모두 입력해 주세요!");
+        alert("닉네임과 리뷰 내용을 입력해 주세요!");
         return;
       }
 
       houses = houses.map((h) => {
         if (h.id !== houseId) return h;
-        const list = Array.isArray(h.reviews) ? h.reviews : [];
         return {
           ...h,
           reviews: [
@@ -1101,7 +1143,7 @@
               rating,
               comment
             },
-            ...list
+            ...(h.reviews || [])
           ]
         };
       });
@@ -1123,199 +1165,208 @@
       render();
     }
 
-    function escapeHtml(text) {
-      return String(text || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function openInquiryModal(houseId) {
+      if (!houses.length) {
+        alert("구매 / 문의할 하우스가 아직 없어요.");
+        return;
+      }
+      const targetId = houseId && houses.some((h) => h.id === houseId) ? houseId : houses[0].id;
+      activeInquiryHouseId = targetId;
+
+      inquiryHouseSelect.innerHTML = houses
+        .map(
+          (h) =>
+            `<option value="${escapeHtml(h.id)}" ${h.id === targetId ? "selected" : ""}>${escapeHtml(h.name)} (${Number(h.price).toLocaleString()})</option>`
+        )
+        .join("");
+
+      renderInquiryChat();
+      inquiryModal.classList.add("open");
+      inquiryTextInput.focus();
     }
 
-    function renderCard(house) {
-      const safeId = escapeHtml(house.id);
-      const purchases = Array.isArray(house.purchases) ? house.purchases : [];
-      const reviews = Array.isArray(house.reviews) ? house.reviews : [];
+    function closeInquiryModal() {
+      inquiryModal.classList.remove("open");
+    }
 
-      const imgContent = house.image
-        ? `<img src="${escapeHtml(house.image)}" alt="${escapeHtml(house.name)}" />`
-        : `<span>🏠 입양하세요 집 판매소</span>`;
+    closeInquiryBtn.addEventListener("click", closeInquiryModal);
+    inquiryModal.addEventListener("click", (e) => {
+      if (e.target === inquiryModal) closeInquiryModal();
+    });
 
-      const themeLabel = house.theme ? escapeHtml(house.theme) : "모던";
+    inquiryHouseSelect.addEventListener("change", () => {
+      activeInquiryHouseId = inquiryHouseSelect.value;
+      renderInquiryChat();
+    });
 
-      const purchaseItemsHtml = purchases.length
-        ? purchases
-            .map(
-              (p) => `
-              <div class="entry-item">
-                <div>
-                  <strong>${escapeHtml(p.buyer)}</strong> 신청${
-                    p.note ? `: ${escapeHtml(p.note)}` : ""
-                  }
-                </div>
-                ${
-                  isAdmin
-                    ? `<button type="button" class="entry-del" onclick="deletePurchase('${safeId}', '${escapeHtml(p.id)}')">삭제</button>`
-                    : ""
-                }
-              </div>
-            `
-            )
-            .join("")
-        : `<div class="nick-tag">아직 구매 신청이 없어요.</div>`;
-
-      const reviewItemsHtml = reviews.length
-        ? reviews
-            .map(
-              (r) => `
-              <div class="entry-item">
-                <div>
-                  <strong>${escapeHtml(r.author)}</strong> (${"★".repeat(Number(r.rating) || 5)}): ${escapeHtml(r.comment)}
-                </div>
-                ${
-                  isAdmin
-                    ? `<button type="button" class="entry-del" onclick="deleteReview('${safeId}', '${escapeHtml(r.id)}')">삭제</button>`
-                    : ""
-                }
-              </div>
-            `
-            )
-            .join("")
-        : `<div class="nick-tag">첫 리뷰를 남겨 보세요!</div>`;
-
-      const adminActions = isAdmin
-        ? `
-          <div class="card-actions">
-            <button
-              type="button"
-              class="btn-danger"
-              style="padding: 7px 11px; font-size: 0.82rem;"
-              onclick="deleteHouse('${safeId}')"
-            >
-              매물 삭제
-            </button>
+    function renderInquiryChat() {
+      const h = houses.find((item) => item.id === activeInquiryHouseId);
+      if (!h) {
+        inquiryChatBox.innerHTML = `<div class="chat-meta">하우스를 선택해 주세요.</div>`;
+        return;
+      }
+      const msgs = h.inquiries || [];
+      if (!msgs.length) {
+        inquiryChatBox.innerHTML = `<div class="chat-meta">구매 / 문의 기록이 아직 없어요. 아래에서 메시지를 보내 보세요.</div>`;
+        return;
+      }
+      inquiryChatBox.innerHTML = msgs
+        .map(
+          (m) => `
+          <div class="chat-msg">
+            <div class="chat-meta">${escapeHtml(m.sender || "구매자")} · ${escapeHtml(m.time || "")}</div>
+            <div>${escapeHtml(m.text)}</div>
           </div>
         `
-        : "";
-
-      return `
-        <article class="house-card">
-          <div class="house-img">${imgContent}</div>
-          <div class="house-body">
-            <div class="card-top">
-              <h3 class="house-title">${escapeHtml(house.name)}</h3>
-              <button
-                type="button"
-                class="fav-btn ${house.favorite ? "active" : ""}"
-                onclick="toggleFavorite('${safeId}')"
-              >
-                ${house.favorite ? "★ 즐겨찾기" : "☆ 찜"}
-              </button>
-            </div>
-            <div class="price-tag">${Number(house.price).toLocaleString()}</div>
-            <div class="meta-row">
-              <span class="nick-tag">판매자: ${escapeHtml(house.nickname)}</span>
-              <span class="card-theme-badge">#${themeLabel}</span>
-            </div>
-            ${
-              house.memo
-                ? `<div class="memo-text">${escapeHtml(house.memo)}</div>`
-                : ""
-            }
-
-            <div class="sub-box">
-              <div class="sub-box-title">
-                <span>🛒 구매 / 입양 신청</span>
-                <span class="pill">${purchases.length}건</span>
-              </div>
-              <input id="buy-nick-${safeId}" class="mini-input" type="text" placeholder="신청자 닉네임" />
-              <input id="buy-note-${safeId}" class="mini-input" type="text" placeholder="거래 희망 메모 (선택)" />
-              <button type="button" class="btn-buy mini-btn" onclick="addPurchase('${safeId}')">구매 신청하기</button>
-              <div class="entry-list">${purchaseItemsHtml}</div>
-            </div>
-
-            <div class="sub-box">
-              <div class="sub-box-title">
-                <span>💬 리뷰</span>
-                <span class="pill">${reviews.length}개</span>
-              </div>
-              <div style="display: grid; grid-template-columns: 1fr auto; gap: 6px;">
-                <input id="rev-nick-${safeId}" class="mini-input" type="text" placeholder="작성자 닉네임" />
-                <select id="rev-rating-${safeId}" class="mini-select" style="width: auto;">
-                  <option value="5">★★★★★</option>
-                  <option value="4">★★★★☆</option>
-                  <option value="3">★★★☆☆</option>
-                  <option value="2">★★☆☆☆</option>
-                  <option value="1">★☆☆☆☆</option>
-                </select>
-              </div>
-              <input id="rev-text-${safeId}" class="mini-input" type="text" placeholder="집 후기를 적어 주세요" />
-              <button type="button" class="btn-soft mini-btn" onclick="addReview('${safeId}')">리뷰 등록</button>
-              <div class="entry-list">${reviewItemsHtml}</div>
-            </div>
-
-            ${adminActions}
-          </div>
-        </article>
-      `;
+        )
+        .join("");
+      inquiryChatBox.scrollTop = inquiryChatBox.scrollHeight;
     }
 
-    function render() {
-      const keyword = searchInput.value.trim().toLowerCase();
-      const selectedTheme = themeFilter.value;
-      const favVal = favFilter.value;
+    inquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!activeInquiryHouseId) return;
+      const text = inquiryTextInput.value.trim();
+      if (!text) return;
+      const sender = inquiryNickInput.value.trim() || "구매자";
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
-      applyThemeBackground(selectedTheme);
-      countBadge.textContent = `총 ${houses.length}채`;
-
-      const filtered = houses.filter((house) => {
-        const houseTheme = house.theme || "모던";
-        const matchesSearch =
-          !keyword ||
-          house.name.toLowerCase().includes(keyword) ||
-          house.nickname.toLowerCase().includes(keyword) ||
-          houseTheme.toLowerCase().includes(keyword) ||
-          (house.memo && house.memo.toLowerCase().includes(keyword));
-
-        const matchesTheme = selectedTheme === "all" || houseTheme === selectedTheme;
-        const matchesFav = favVal !== "favOnly" || Boolean(house.favorite);
-        return matchesSearch && matchesTheme && matchesFav;
+      houses = houses.map((h) => {
+        if (h.id !== activeInquiryHouseId) return h;
+        return {
+          ...h,
+          inquiries: [
+            ...(h.inquiries || []),
+            {
+              id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 5),
+              sender,
+              text,
+              time
+            }
+          ]
+        };
       });
 
-      tiersContainer.innerHTML = PRICE_TIERS.map((tier) => {
-        const tierHouses = filtered.filter(
-          (h) => detectTier(h.price, h.tier || "auto") === tier.key
-        );
-
-        const bodyHtml =
-          tierHouses.length > 0
-            ? `<div class="house-grid">${tierHouses.map(renderCard).join("")}</div>`
-            : `<div class="empty-tier">이 가격대 매물이 아직 없어요.</div>`;
-
-        return `
-          <section class="tier-section">
-            <div class="tier-header">
-              <div class="tier-title">🏠 ${escapeHtml(tier.label)}</div>
-              <span class="pill">${tierHouses.length}채</span>
-            </div>
-            ${bodyHtml}
-          </section>
-        `;
-      }).join("");
-    }
-
-    searchInput.addEventListener("input", render);
-    themeFilter.addEventListener("change", render);
-    favFilter.addEventListener("change", render);
-
-    clearFiltersBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      themeFilter.value = "all";
-      favFilter.value = "all";
+      saveHouses();
+      inquiryTextInput.value = "";
+      renderInquiryChat();
       render();
     });
 
-    initThemeSelects();
+    function render() {
+      applyThemeStyle(selectedThemeFilter);
+      const q = searchInput.value.trim().toLowerCase();
+
+      const filtered = houses.filter((h) => {
+        const theme = h.theme || "모던";
+        const matchSearch =
+          !q ||
+          h.name.toLowerCase().includes(q) ||
+          h.nickname.toLowerCase().includes(q) ||
+          theme.toLowerCase().includes(q) ||
+          (h.memo && h.memo.toLowerCase().includes(q));
+
+        const matchTheme = selectedThemeFilter === "all" || theme === selectedThemeFilter;
+
+        let matchPrice = true;
+        if (selectedPriceFilter === "fav") {
+          matchPrice = Boolean(h.favorite);
+        } else if (selectedPriceFilter !== "all") {
+          matchPrice = getPriceBand(h.price) === selectedPriceFilter;
+        }
+
+        return matchSearch && matchTheme && matchPrice;
+      });
+
+      totalHeading.textContent = `전체 하우스 ${filtered.length}`;
+
+      if (!filtered.length) {
+        houseGrid.innerHTML = `<div class="empty-box">조건에 맞는 하우스가 없어요.</div>`;
+        return;
+      }
+
+      houseGrid.innerHTML = filtered
+        .map((h) => {
+          const safeId = escapeHtml(h.id);
+          const reviews = h.reviews || [];
+          const inquiries = h.inquiries || [];
+          const imgHtml = h.image
+            ? `<img src="${escapeHtml(h.image)}" alt="${escapeHtml(h.name)}" />`
+            : `<span>🏠 입양하세요 집 판매소</span>`;
+
+          const reviewHtml = reviews.length
+            ? reviews
+                .map(
+                  (r) => `
+                  <div class="review-item">
+                    <div><strong>${escapeHtml(r.author)}</strong> (${"★".repeat(Number(r.rating) || 5)}): ${escapeHtml(r.comment)}</div>
+                    ${isAdmin ? `<button type="button" class="fav-btn" style="padding:2px 6px; font-size:0.72rem;" onclick="deleteReview('${safeId}', '${escapeHtml(r.id)}')">삭제</button>` : ""}
+                  </div>
+                `
+                )
+                .join("")
+            : `<div style="font-size:0.8rem; color:var(--text-sub);">아직 리뷰가 없어요.</div>`;
+
+          return `
+            <article class="house-card">
+              <div class="house-img">${imgHtml}</div>
+              <div class="house-body">
+                <div class="card-top">
+                  <h3 class="house-name">${escapeHtml(h.name)}</h3>
+                  <button type="button" class="fav-btn ${h.favorite ? "active" : ""}" onclick="toggleFavorite('${safeId}')">
+                    ${h.favorite ? "♥ 찜함" : "♡ 찜"}
+                  </button>
+                </div>
+                <div class="price-text">${Number(h.price).toLocaleString()}</div>
+                <div class="tags-row">
+                  <span class="tag-chip">#${escapeHtml(h.theme || "모던")}</span>
+                  <span class="tag-chip">닉네임: ${escapeHtml(h.nickname)}</span>
+                </div>
+                ${h.memo ? `<div class="memo-box">${escapeHtml(h.memo)}</div>` : ""}
+
+                <div class="cta-pair">
+                  <button type="button" class="action-btn btn-green" style="padding:8px 10px; font-size:0.84rem;" onclick="openInquiryModal('${safeId}')">
+                    구매 / 문의 (${inquiries.length})
+                  </button>
+                  <button type="button" class="action-btn btn-soft" style="padding:8px 10px; font-size:0.84rem;" onclick="focusReview('${safeId}')">
+                    리뷰 (${reviews.length})
+                  </button>
+                </div>
+
+                <div class="review-box">
+                  <div style="display:grid; grid-template-columns:1fr auto; gap:6px;">
+                    <input id="rev-nick-${safeId}" class="mini-input" type="text" placeholder="작성자 닉네임" />
+                    <select id="rev-rating-${safeId}" class="mini-select">
+                      <option value="5">★★★★★</option>
+                      <option value="4">★★★★☆</option>
+                      <option value="3">★★★☆☆</option>
+                      <option value="2">★★☆☆☆</option>
+                      <option value="1">★☆☆☆☆</option>
+                    </select>
+                  </div>
+                  <input id="rev-text-${safeId}" class="mini-input" type="text" placeholder="리뷰 작성..." />
+                  <button type="button" class="action-btn btn-soft" style="padding:7px 10px; font-size:0.82rem;" onclick="addReview('${safeId}')">리뷰 등록</button>
+                  <div class="review-list">${reviewHtml}</div>
+                </div>
+
+                ${
+                  isAdmin
+                    ? `<div style="display:flex; justify-content:flex-end; margin-top:4px;">
+                        <button type="button" class="action-btn btn-red" style="padding:6px 10px; font-size:0.8rem;" onclick="deleteHouse('${safeId}')">매물 삭제</button>
+                      </div>`
+                    : ""
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    searchInput.addEventListener("input", render);
+
+    initThemes();
     render();
   </script>
 </body>
