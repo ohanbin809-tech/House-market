@@ -86,13 +86,13 @@
     }
 
     .menu-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 999px;
       border: 1.5px solid var(--chip-border);
       background: var(--card-bg);
       color: var(--text-main);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -101,7 +101,7 @@
     }
 
     .shop-title {
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       font-weight: 900;
       letter-spacing: -0.02em;
     }
@@ -128,32 +128,32 @@
     }
 
     .summary-heading {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 900;
       margin-bottom: 6px;
     }
 
     .summary-sub {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-sub);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .pill-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 12px;
     }
 
     .pill-btn {
-      padding: 11px 18px;
+      padding: 9px 15px;
       border-radius: 999px;
       border: 1.5px solid var(--chip-border);
       background: var(--card-bg);
       color: var(--text-main);
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -165,49 +165,22 @@
       border-color: var(--active-bg);
     }
 
-    /* 동그라미 테마 칩 */
-    .theme-circle-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .theme-circle {
-      min-width: 56px;
-      height: 56px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--chip-border);
-      background: var(--card-bg);
-      color: var(--text-main);
-      font-size: 0.78rem;
+    .theme-label {
+      font-size: 0.84rem;
       font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      line-height: 1.15;
-      transition: all 0.15s ease;
-    }
-
-    .theme-circle.active {
-      background: var(--active-bg);
-      color: var(--active-text);
-      border-color: var(--active-bg);
+      color: var(--text-sub);
+      margin-bottom: 8px;
     }
 
     .search-box {
       width: 100%;
-      padding: 14px 18px;
-      border-radius: 18px;
+      padding: 13px 16px;
+      border-radius: 16px;
       border: 1.5px solid var(--chip-border);
       background: var(--card-bg);
       color: var(--text-main);
-      font-size: 0.98rem;
-      margin-bottom: 20px;
+      font-size: 0.96rem;
+      margin: 6px 0 20px;
     }
 
     .search-box:focus {
@@ -215,7 +188,6 @@
       border-color: var(--text-main);
     }
 
-    /* 사이드 메뉴 */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -536,7 +508,6 @@
       line-height: 1.5;
     }
 
-    /* 구매 / 문의 채팅 창 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -663,7 +634,6 @@
     </button>
   </aside>
 
-  <!-- 구매 / 문의 채팅 창 -->
   <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
@@ -702,7 +672,6 @@
     <h2 class="summary-heading" id="totalHeading">전체 하우스 0</h2>
     <p class="summary-sub">마음에 드는 테마 하우스를 찾아보세요.</p>
 
-    <!-- 가격대 및 찜한 집 알약 버튼 -->
     <div class="pill-row" id="pricePillRow">
       <button type="button" class="pill-btn active" data-price="all">전체</button>
       <button type="button" class="pill-btn" data-price="4000">4천원대</button>
@@ -713,12 +682,11 @@
       <button type="button" class="pill-btn" data-price="fav">♥ 찜한 집</button>
     </div>
 
-    <!-- 동그라미 테마 버튼 -->
-    <div class="theme-circle-row" id="themeCircleRow"></div>
+    <div class="theme-label">테마</div>
+    <div class="pill-row" id="themePillRow"></div>
 
     <input id="searchInput" class="search-box" type="search" placeholder="하우스 이름 / 닉네임 검색" />
 
-    <!-- 관리자 전용 집 매물 올리기 폼 -->
     <section class="form-panel" id="uploadPanel" style="display: none;">
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <strong>🏠 집 매물 올리기 (관리자 전용)</strong>
@@ -831,7 +799,7 @@
     const themeBadge = document.getElementById("themeBadge");
 
     const pricePillRow = document.getElementById("pricePillRow");
-    const themeCircleRow = document.getElementById("themeCircleRow");
+    const themePillRow = document.getElementById("themePillRow");
     const searchInput = document.getElementById("searchInput");
     const totalHeading = document.getElementById("totalHeading");
     const houseGrid = document.getElementById("houseGrid");
@@ -905,15 +873,15 @@
       ).join("");
 
       const buttonsHtml =
-        `<button type="button" class="theme-circle ${selectedThemeFilter === "all" ? "active" : ""}" data-theme="all">테마<br/>전체</button>` +
+        `<button type="button" class="pill-btn ${selectedThemeFilter === "all" ? "active" : ""}" data-theme="all">테마 전체</button>` +
         THEMES.map(
           (t) =>
-            `<button type="button" class="theme-circle ${selectedThemeFilter === t ? "active" : ""}" data-theme="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+            `<button type="button" class="pill-btn ${selectedThemeFilter === t ? "active" : ""}" data-theme="${escapeHtml(t)}">${escapeHtml(t)}</button>`
         ).join("");
 
-      themeCircleRow.innerHTML = buttonsHtml;
+      themePillRow.innerHTML = buttonsHtml;
 
-      themeCircleRow.querySelectorAll(".theme-circle").forEach((btn) => {
+      themePillRow.querySelectorAll(".pill-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           selectedThemeFilter = btn.dataset.theme;
           initThemes();
