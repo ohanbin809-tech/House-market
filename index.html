@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>입양하세요 집 판ㅁH소</title>
+  <title>입양하세요 집 판매소</title>
   <style>
     :root {
       --bg-base: #fff9fb;
@@ -664,6 +664,14 @@
       + 집 매물 올리기
     </button>
 
+    <button type="button" class="drawer-btn" id="copyJsonBtn">
+      📋 houses.json 복사
+    </button>
+
+    <button type="button" class="drawer-btn" id="reloadJsonBtn">
+      🔄 houses.json 다시 불러오기
+    </button>
+
     <button type="button" class="drawer-btn" id="menuReviewBtn">
       💬 리뷰
     </button>
@@ -842,7 +850,7 @@
     <main id="houseGrid" class="house-grid"></main>
 
     <p class="footer-note">
-      등록한 내용과 리뷰 기록, 관리자 권한 상태는 현재 사용 중인 브라우저에 자동 저장됩니다.
+      등록한 내용과 리뷰 기록, 관리자 권한 상태는 현재 사용 중인 브라우저에 저장되며, 메뉴에서 houses.json 복사기로 다른 사람과 공유할 수 있습니다.
     </p>
   </div>
 
@@ -851,6 +859,7 @@
     const ADMIN_AUTH_KEY = "adopt_house_admin_auth_v1";
     const ADMIN_PIN = "5850";
     const KAKAO_OPEN_URL = "https://open.kakao.com/o/ss6vyRvi";
+    const HOUSES_JSON_URL = "./houses.json";
 
     const THEMES = [
       "크리스마스",
@@ -884,7 +893,7 @@
       "빅토리안"
     ];
 
-    let houses = loadHouses();
+    let houses = loadLocalHouses();
     let isAdmin = loadAdminAuth();
     let selectedPriceFilter = "all";
     let selectedThemeFilter = "all";
@@ -900,6 +909,8 @@
     const openUploadBtn = document.getElementById("openUploadBtn");
     const closeUploadBtn = document.getElementById("closeUploadBtn");
     const uploadPanel = document.getElementById("uploadPanel");
+    const copyJsonBtn = document.getElementById("copyJsonBtn");
+    const reloadJsonBtn = document.getElementById("reloadJsonBtn");
     const menuReviewBtn = document.getElementById("menuReviewBtn");
     const menuInquiryBtn = document.getElementById("menuInquiryBtn");
 
@@ -990,14 +1001,21 @@
       }
     }
 
-    function normalizeHouse(item) {
+    function normalizeHouse(item, idx = 0) {
       return {
-        ...item,
+        id: String(item.id || `${Date.now()}-${idx}`),
+        name: String(item.name || ""),
+        price: Number(item.price) || 0,
+        theme: String(item.theme || "모던"),
+        nickname: String(item.nickname || ""),
+        memo: String(item.memo || ""),
+        image: String(item.image || ""),
+        favorite: Boolean(item.favorite),
         reviews: Array.isArray(item.reviews) ? item.reviews : []
       };
     }
 
-    function loadHouses() {
+    function loadLocalHouses() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return [];
@@ -1008,13 +1026,79 @@
       }
     }
 
-    function saveHouses() {
+    function saveLocalHouses() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(houses));
         return true;
       } catch (e) {
-        alert("저장 공간이 부족해요! 사진을 빼고 다시 등록해 보세요.");
+        alert("브라우저 저장 공간이 부족해요! 사진을 빼고 다시 등록해 보세요.");
         return false;
+      }
+    }
+
+    function mergeHouses(remoteList, localList) {
+      const map = new Map();
+      remoteList.forEach((item, idx) => {
+        const n = normalizeHouse(item, idx);
+        map.set(n.id, n);
+      });
+      localList.forEach((item, idx) => {
+        const n = normalizeHouse(item, idx);
+        if (!map.has(n.id)) {
+          map.set(n.id, n);
+        } else {
+          const existing = map.get(n.id);
+          map.set(n.id, {
+            ...existing,
+            favorite: n.favorite !== undefined ? n.favorite : existing.favorite,
+            reviews: n.reviews.length >= existing.reviews.length ? n.reviews : existing.reviews
+          });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    async function fetchRemoteHouses(showAlertIfFail = false) {
+      try {
+        const res = await fetch(`${HOUSES_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("fetch failed");
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("invalid json");
+
+        const localCurrent = loadLocalHouses();
+        houses = mergeHouses(data, localCurrent);
+        saveLocalHouses();
+        render();
+        if (showAlertIfFail) {
+          alert("houses.json에서 매물을 불러왔어요!");
+        }
+      } catch (e) {
+        if (showAlertIfFail) {
+          alert("houses.json을 아직 불러오지 못했어요. 파일이 있는지 확인해 주세요.");
+        }
+      }
+    }
+
+    function getSerializableHouses() {
+      return houses.map((h) => ({
+        id: h.id,
+        name: h.name,
+        price: Number(h.price) || 0,
+        theme: h.theme || "모던",
+        nickname: h.nickname,
+        memo: h.memo || "",
+        image: h.image || "",
+        reviews: Array.isArray(h.reviews) ? h.reviews : []
+      }));
+    }
+
+    async function copyHousesJson() {
+      const jsonText = JSON.stringify(getSerializableHouses(), null, 2);
+      try {
+        await navigator.clipboard.writeText(jsonText);
+        alert("houses.json 내용이 복사되었어요! GitHub의 houses.json에 붙여넣고 저장(Commit)해 주세요.");
+      } catch (e) {
+        prompt("아래 JSON을 복사해서 GitHub의 houses.json에 붙여넣어 주세요:", jsonText);
       }
     }
 
@@ -1177,13 +1261,14 @@
           : h
       );
 
-      if (!saveHouses()) {
+      if (!saveLocalHouses()) {
         houses = prevHouses;
         return;
       }
 
       closeEditModal();
       render();
+      alert("수정되었어요! 다른 사람에게도 보이게 하려면 메뉴에서 'houses.json 복사' 후 GitHub houses.json에 붙여넣어 주세요.");
     });
 
     function initThemes() {
@@ -1238,6 +1323,16 @@
       uploadPanel.style.display = "none";
     });
 
+    copyJsonBtn.addEventListener("click", () => {
+      setDrawer(false);
+      copyHousesJson();
+    });
+
+    reloadJsonBtn.addEventListener("click", () => {
+      setDrawer(false);
+      fetchRemoteHouses(true);
+    });
+
     menuReviewBtn.addEventListener("click", () => {
       setDrawer(false);
       const firstInput = document.querySelector("[id^='rev-nick-']");
@@ -1283,7 +1378,7 @@
       }
       if (confirm("등록된 하우스 매물을 모두 비울까요?")) {
         houses = [];
-        saveHouses();
+        saveLocalHouses();
         render();
         setDrawer(false);
       }
@@ -1378,7 +1473,7 @@
       const prevHouses = houses.slice();
       houses = [nextHouse, ...houses];
 
-      if (!saveHouses()) {
+      if (!saveLocalHouses()) {
         houses = prevHouses;
         return;
       }
@@ -1394,11 +1489,12 @@
       resetHouseFields();
       uploadPanel.style.display = "none";
       render();
+      alert("등록되었어요! 다른 사람에게도 보이게 하려면 메뉴에서 'houses.json 복사' 후 GitHub houses.json에 붙여넣어 주세요.");
     });
 
     function toggleFavorite(id) {
       houses = houses.map((h) => (h.id === id ? { ...h, favorite: !h.favorite } : h));
-      saveHouses();
+      saveLocalHouses();
       render();
     }
 
@@ -1408,7 +1504,7 @@
         return;
       }
       houses = houses.filter((h) => h.id !== id);
-      saveHouses();
+      saveLocalHouses();
       render();
     }
 
@@ -1450,7 +1546,7 @@
         };
       });
 
-      saveHouses();
+      saveLocalHouses();
       render();
     }
 
@@ -1571,6 +1667,7 @@
     syncAdminUI();
     initThemes();
     render();
+    fetchRemoteHouses(false);
   </script>
 </body>
 </html>
