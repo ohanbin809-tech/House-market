@@ -1074,7 +1074,7 @@
         }
       } catch (e) {
         if (showAlertIfFail) {
-          alert("houses.json을 아직 불러오지 못했어요. 파일이 있는지 확인해 주세요.");
+          alert("houses.json을 아직 불러오지 못했어요. 파일 이름과 위치가 맞는지 확인해 주세요.");
         }
       }
     }
@@ -1092,14 +1092,9 @@
       }));
     }
 
-    async function copyHousesJson() {
+    function copyHousesJson() {
       const jsonText = JSON.stringify(getSerializableHouses(), null, 2);
-      try {
-        await navigator.clipboard.writeText(jsonText);
-        alert("houses.json 내용이 복사되었어요! GitHub의 houses.json에 붙여넣고 저장(Commit)해 주세요.");
-      } catch (e) {
-        prompt("아래 JSON을 복사해서 GitHub의 houses.json에 붙여넣어 주세요:", jsonText);
-      }
+      prompt("아래 텍스트를 전체 선택해 복사한 뒤 GitHub houses.json에 붙여넣어 주세요:", jsonText);
     }
 
     function matchPriceFilter(price, filterKey) {
